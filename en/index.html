@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  eRisk — English home page (en/index.html)
+  Style: ../assets/css/style.css (shared by all pages)
+
+  HOW TO READ THIS FILE
+  - Comments like this one explain what each block does. Browsers ignore them.
+  - Text that visitors read is in English. Comments are in English.
+  - No scripts and no outside resources are used: the page is plain HTML and
+    one stylesheet from your own site. The only link to another website is
+    the booking page (opens in a new tab, see the buttons).
+  - The header and the footer are identical on every page of the site.
+  ============================================================================
+-->
+<!-- lang="en" tells browsers, screen readers and search engines the page language. -->
+<html lang="en">
+<head>
+  <!-- Character encoding: lets accents (é, è, à, ç) display correctly. -->
+  <meta charset="utf-8">
+
+  <!-- Makes the page scale properly on phones and tablets. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Title shown in the browser tab and in search results. -->
+  <title>eRisk | Business and information technology law</title>
+
+  <!-- Short description shown by search engines under the title. -->
+  <meta name="description" content="eRisk is a multidisciplinary Canadian firm founded in 2007. Innovative legal services in business and information technology law for startups, SMEs and non-profits, with fees adapted to your need.">
+
+  <!--
+    SECURITY: Content-Security-Policy. It tells the browser exactly what this
+    page may load, and blocks everything else (injected scripts, tracking
+    pixels, hidden frames).
+      default-src 'none'  : block everything by default
+      style-src 'self'    : stylesheets only from this same website
+      img-src 'self' data:: images only from this website (or embedded data)
+      font-src 'self'     : fonts only from this website
+      script-src 'none'   : no JavaScript at all runs on this page
+      base-uri 'self'     : stops attackers from changing how links resolve
+      form-action 'none'  : this page has no forms (pages with forms will
+                            use 'self' so they can submit to this website)
+    Links to other websites (the booking page) are not affected by this policy.
+    Note: the "frame-ancestors" rule (blocks other sites from embedding this
+    page) cannot be set in a meta tag. It will be set at the server level.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; script-src 'none'; base-uri 'self'; form-action 'none'">
+
+  <!-- Privacy: when a visitor clicks a link to another site, only the site
+       name (not the full page address) is shared with it. -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- Color of the browser toolbar on some phones: the brand red. -->
+  <meta name="theme-color" content="#7B001C">
+
+  <!-- The shared stylesheet. The path ../ means "go up one folder". -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+
+  <!-- Search engines: the canonical address of this page and its
+       translations (fr, en, es). x-default is the language-choice landing page. -->
+  <link rel="canonical" href="https://www.e-risk.ca/en/">
+  <link rel="alternate" hreflang="fr" href="https://www.e-risk.ca/fr/">
+  <link rel="alternate" hreflang="en" href="https://www.e-risk.ca/en/">
+  <link rel="alternate" hreflang="es" href="https://www.e-risk.ca/es/">
+  <link rel="alternate" hreflang="x-default" href="https://www.e-risk.ca/">
+</head>
+<body>
+
+  <!-- Accessibility: keyboard users can jump straight past the menu. -->
+  <a class="skip-link" href="#contenu">Skip to main content</a>
+
+  <!-- ====================================================================
+       HEADER: logo, main menu and language switcher
+       ==================================================================== -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+
+      <!-- LOGO, linking to the home page. It is text: "eRisk" with the R in
+           red (the span). aria-label gives screen readers a clean name. -->
+      <a class="wordmark" href="index.html" aria-label="eRisk, home">e<span class="wordmark__r">R</span>isk</a>
+
+      <!-- PHONE MENU (hidden on wide screens). A <details> element is a
+           built-in browser "Menu" button that opens and closes a panel,
+           with no JavaScript. It opens a full-width panel containing the
+           five pages in large text and the language choice at the bottom. -->
+      <details class="mnav">
+        <summary class="mnav__button">
+          <svg class="mnav__icon mnav__icon--bars" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="mnav__icon mnav__icon--cross" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          <span class="mnav__label mnav__label--bars">Menu</span>
+          <span class="mnav__label mnav__label--cross">Close</span>
+        </summary>
+        <div class="mnav__panel">
+          <nav aria-label="Main navigation">
+            <ul class="mnav__list">
+              <li><a href="business-law.html">Business law</a></li>
+              <li><a href="it-law.html">IT law</a></li>
+              <li><a href="fractional-counsel.html">Fractional counsel</a></li>
+              <li><a href="fees.html">Fees</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </nav>
+          <div class="mnav__lang">
+            <nav aria-label="Language selection">
+          <ul class="lang">
+            <li><a href="../fr/index.html" lang="fr" hreflang="fr" aria-label="Français">FR</a></li>
+            <li><a href="index.html" lang="en" hreflang="en" aria-current="true" aria-label="English">EN</a></li>
+            <li><a href="../es/index.html" lang="es" hreflang="es" aria-label="Español">ES</a></li>
+          </ul>
+        </nav>
+          </div>
+        </div>
+      </details>
+
+      <div class="site-header__nav">
+
+        <!-- Main menu. aria-current="page" marks the page being viewed:
+             it is underlined in red and announced by screen readers. -->
+        <nav aria-label="Main navigation">
+          <ul class="menu">
+            <li><a href="business-law.html">Business law</a></li>
+            <li><a href="it-law.html">IT law</a></li>
+            <li><a href="fractional-counsel.html">Fractional counsel</a></li>
+            <li><a href="fees.html">Fees</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <!-- Language switcher. aria-current marks the language displayed. -->
+        <nav aria-label="Language selection">
+          <ul class="lang">
+            <li><a href="../fr/index.html" lang="fr" hreflang="fr" aria-label="Français">FR</a></li>
+            <li><a href="index.html" lang="en" hreflang="en" aria-current="true" aria-label="English">EN</a></li>
+            <li><a href="../es/index.html" lang="es" hreflang="es" aria-label="Español">ES</a></li>
+          </ul>
+        </nav>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- id="contenu" is the target of the "skip to content" link above. -->
+  <main id="contenu">
+
+    <!-- ==================================================================
+         HERO: headline, short description, two buttons, and a burgundy
+         panel stating what the firm does and what sets it apart
+         ================================================================== -->
+    <section class="hero">
+      <div class="container hero__inner">
+
+        <div>
+          <!-- The one and only h1 of the page: the main message. -->
+          <h1 class="hero__title">Innovative legal services for growing businesses.</h1>
+
+          <p class="hero__lede">A multidisciplinary Canadian firm founded in 2007. We support startups, SMEs and non-profit organizations.</p>
+
+          <!-- Two actions: contact (main) and services (secondary). -->
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="contact.html">Contact us</a>
+            <a class="btn btn--outline" href="#services">See our services</a>
+          </div>
+        </div>
+
+        <!-- Burgundy panel: what the firm does (first line, larger), then
+             what sets it apart: technology and artificial intelligence. -->
+        <div class="panel">
+          <p class="panel__line panel__line--main">Business and information technology law</p>
+          <p class="panel__line panel__line--other">At the cutting edge of technology, AI lets us speed up and optimize our services, which means savings for our clients and lets us focus our efforts on strategic advice.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SERVICES: three practice areas, each with a drawing and one sentence
+         id="services" is the target of the "Voir nos services" button.
+         ================================================================== -->
+    <section class="section" id="services">
+      <div class="container">
+        <h2 class="section__title">What we do</h2>
+
+        <div class="columns">
+
+          <div class="column">
+            <svg class="illus column__illus" viewBox="0 0 240 160" aria-hidden="true" focusable="false">
+              <!-- soft background disc -->
+              <circle class="ill-t" cx="120" cy="82" r="66"/>
+              <!-- ground line -->
+              <path class="ill-s" d="M32 132h176"/>
+              <!-- tall building with windows and a door -->
+              <rect class="ill-b" x="84" y="50" width="48" height="82"/>
+              <rect class="ill-w" x="92" y="60" width="10" height="10"/>
+              <rect class="ill-w" x="114" y="60" width="10" height="10"/>
+              <rect class="ill-w" x="92" y="80" width="10" height="10"/>
+              <rect class="ill-w" x="114" y="80" width="10" height="10"/>
+              <rect class="ill-w" x="92" y="100" width="10" height="10"/>
+              <rect class="ill-t" x="106" y="112" width="14" height="20"/>
+              <!-- flag on the roof -->
+              <path class="ill-s" d="M108 50V30"/>
+              <path class="ill-k" d="M108 30h22l-6 7 6 7h-22z"/>
+              <!-- smaller building -->
+              <rect class="ill-w ill-s" x="136" y="84" width="40" height="48"/>
+              <rect class="ill-m" x="144" y="94" width="9" height="9"/>
+              <rect class="ill-m" x="159" y="94" width="9" height="9"/>
+              <rect class="ill-m" x="144" y="110" width="9" height="9"/>
+              <rect class="ill-m" x="159" y="110" width="9" height="9"/>
+              <!-- young plant: the company that grows -->
+              <path class="ill-s" d="M62 132v-26"/>
+              <path class="ill-b" d="M62 114c-14 0-20-10-20-20 12 0 20 8 20 20z"/>
+              <path class="ill-m" d="M62 106c12 0 18-8 18-18-12 0-18 8-18 18z"/>
+            </svg>
+            <h3 class="column__title">Business law</h3>
+            <p class="column__text">Business formation, transactions, contracts, intellectual property and compliance: everything a business needs.</p>
+            <a class="link" href="business-law.html">See the services</a>
+          </div>
+
+          <div class="column">
+            <svg class="illus column__illus" viewBox="0 0 240 160" aria-hidden="true" focusable="false">
+              <!-- soft background disc -->
+              <circle class="ill-t" cx="120" cy="82" r="66"/>
+              <!-- network lines and nodes -->
+              <path class="ill-s" d="M46 50L82 62M46 112l38-16M194 50l-36 12M194 112l-38-16"/>
+              <circle class="ill-w ill-s" cx="40" cy="48" r="8"/>
+              <circle class="ill-w ill-s" cx="40" cy="114" r="8"/>
+              <circle class="ill-w ill-s" cx="200" cy="48" r="8"/>
+              <circle class="ill-w ill-s" cx="200" cy="114" r="8"/>
+              <!-- shield with a keyhole -->
+              <path class="ill-b" d="M120 22l42 15v36c0 28-18 48-42 58-24-10-42-30-42-58V37z"/>
+              <circle class="ill-w" cx="120" cy="68" r="10"/>
+              <path class="ill-w" d="M116 74h8l4 24h-16z"/>
+            </svg>
+            <h3 class="column__title">Information technology law</h3>
+            <p class="column__text">Technology contracts, privacy, cybersecurity, artificial intelligence and incident management.</p>
+            <a class="link" href="it-law.html">See the services</a>
+          </div>
+
+          <div class="column">
+            <svg class="illus column__illus" viewBox="0 0 240 160" aria-hidden="true" focusable="false">
+              <!-- soft background disc -->
+              <circle class="ill-t" cx="120" cy="82" r="66"/>
+              <!-- clock with a highlighted slice: time shared -->
+              <circle class="ill-w ill-s" cx="94" cy="80" r="46"/>
+              <path class="ill-b" d="M94 80V34A46 46 0 0 1 140 80z"/>
+              <path class="ill-s" d="M94 80l-22 16"/>
+              <circle class="ill-k" cx="94" cy="80" r="4"/>
+              <!-- advisor at the right -->
+              <circle class="ill-w ill-s" cx="182" cy="62" r="15"/>
+              <path class="ill-b" d="M152 130c0-20 13-32 30-32s30 12 30 32z"/>
+            </svg>
+            <h3 class="column__title">Fractional legal counsel</h3>
+            <p class="column__text">A fractional general counsel, without the cost of a full-time position.</p>
+            <a class="link" href="fractional-counsel.html">Discover the arrangement</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         BILLING: dark band presenting the four fee formulas in one line
+         each, with a link to the Honoraires page
+         ================================================================== -->
+    <section class="section section--dark">
+      <div class="container fee">
+
+        <div>
+          <h2 class="section__title">Fees adapted to your need.</h2>
+          <p class="fee__text">Depending on your context, we choose with you the arrangement that suits you best.</p>
+          <div class="fee__action">
+            <a class="btn btn--light" href="fees.html">See the fees</a>
+          </div>
+        </div>
+
+        <ul class="fee__formulas">
+          <li class="fee__formula">
+            <span class="fee__formula-name">Fixed price per engagement</span>
+            <span class="fee__formula-desc">An amount known in advance for a specific engagement.</span>
+          </li>
+          <li class="fee__formula">
+            <span class="fee__formula-name">Hourly rate</span>
+            <span class="fee__formula-desc">For one-off needs or needs that are hard to predict.</span>
+          </li>
+          <li class="fee__formula">
+            <span class="fee__formula-name">Prepaid hour bank</span>
+            <span class="fee__formula-desc">Discounted hours, paid in advance.</span>
+          </li>
+          <li class="fee__formula">
+            <span class="fee__formula-name">Monthly package</span>
+            <span class="fee__formula-desc">A fixed amount each month, for continuous support.</span>
+          </li>
+        </ul>
+
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         TECHNOLOGY: all businesses are welcome, but the added value is
+         strongest for technology companies
+         ================================================================== -->
+    <section class="section section--tint">
+      <div class="container">
+        <h2 class="section__title section__title--wide">For all businesses. Even more for technology companies.</h2>
+        <p class="split__text">We support every type of business, but our added value is strongest with technology companies, a field where we have developed deep expertise and experience.</p>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         CALL TO ACTION: contact page, or booking of a free consultation
+         (opens the Proton Calendar booking page in a new tab).
+         ================================================================== -->
+    <section class="cta">
+      <div class="container cta__inner">
+        <h2 class="cta__title">Let’s talk about your business.</h2>
+        <div class="cta__actions">
+          <a class="btn btn--light" href="contact.html">Contact us</a>
+          <a class="btn btn--outline-light" href="https://calendar.proton.me/bookings#ZGYRx6p7x-RiiNqteshAth21UMeFyalYL283FY5fsC0=" target="_blank" rel="noopener noreferrer">Book a free consultation<span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====================================================================
+       FOOTER: name, tagline, contact e-mail, languages, copyright
+       ==================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__inner">
+
+        <div>
+          <!-- Same logo as the header (text, red R). -->
+          <p class="site-footer__brand">e<span class="wordmark__r">R</span>isk</p>
+          <p class="site-footer__tagline">Business and information technology law</p>
+        </div>
+
+        <!-- mailto: opens the visitor's e-mail program. -->
+        <p><a href="mailto:info@eRisk.ca">info@eRisk.ca</a></p>
+
+        <!-- Same language switcher as the header. -->
+        <nav aria-label="Language selection (footer)">
+          <ul class="lang">
+            <li><a href="../fr/index.html" lang="fr" hreflang="fr" aria-label="Français">FR</a></li>
+            <li><a href="index.html" lang="en" hreflang="en" aria-current="true" aria-label="English">EN</a></li>
+            <li><a href="../es/index.html" lang="es" hreflang="es" aria-label="Español">ES</a></li>
+          </ul>
+        </nav>
+
+      </div>
+
+      <!-- Update the year by hand each January (the page has no scripts). -->
+      <p class="site-footer__legal">© 2026 eRisk. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

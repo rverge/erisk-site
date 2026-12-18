@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  eRisk — landing page (the first page visitors see at www.e-risk.ca)
+  File: index.html, at the root of the site (inside public_html)
+  Style:  assets/css/landing.css
+  Script: assets/js/landing.js
+
+  HOW THIS PAGE WORKS
+  The logo drops in, the firm's description appears in three languages, and
+  three buttons let the visitor choose French, English or Spanish. The button
+  that matches the visitor's browser language is highlighted, but nothing
+  happens until the visitor clicks.
+
+  HOW TO READ THIS FILE
+  - Comments like this one explain what each block does. Browsers ignore them.
+  - The look is in landing.css, the timing and language suggestion in landing.js.
+  ============================================================================
+-->
+<!-- lang="fr": the default language of the page (used when the language is unknown).
+     Parts written in another language carry their own lang attribute below. -->
+<html lang="fr">
+<head>
+  <!-- Character encoding: lets accents display correctly. -->
+  <meta charset="utf-8">
+
+  <!-- Makes the page scale properly on phones and tablets. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Title shown in the browser tab and in search results. -->
+  <title>eRisk</title>
+
+  <!-- Short description shown by search engines, in the three languages. -->
+  <meta name="description" content="eRisk | Droit des affaires et des technologies de l’information | Business and Information Technology Law | Derecho Empresarial y de las Tecnologías de la Información">
+
+  <!--
+    SECURITY: Content-Security-Policy. It tells the browser exactly what this
+    page may load, and blocks everything else (injected scripts, tracking
+    pixels, hidden frames).
+      default-src 'none'  : block everything by default
+      style-src 'self'    : stylesheets only from this same website
+      script-src 'self'   : scripts only from this same website (landing.js)
+      img-src 'self' data:: images only from this website (or embedded data)
+      font-src 'self'     : fonts only from this website
+      base-uri 'self'     : stops attackers from changing how links resolve
+      form-action 'none'  : this page has no forms
+    Note: the "frame-ancestors" rule (blocks other sites from embedding this
+    page) cannot be set in a meta tag. It will be set at the server level.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'self'; form-action 'none'">
+
+  <!-- Privacy: when a visitor clicks a link to another site, only the site
+       name (not the full page address) is shared with it. -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- Color of the browser toolbar on some phones: the brand red. -->
+  <meta name="theme-color" content="#7B001C">
+
+  <!-- The look of this page. -->
+  <link rel="stylesheet" href="assets/css/landing.css">
+
+  <!-- The timing of the animation and the language suggestion.
+       "defer" makes the browser run it after the page is read, so it never
+       delays what the visitor sees. -->
+  <script src="assets/js/landing.js" defer></script>
+</head>
+<body>
+
+  <!-- Everything on the page is inside this block, which the animation moves
+       from the top of the screen to the center. -->
+  <main class="brand">
+
+    <!-- ====================================================================
+         LOGO: five letters of plain text. Only the R is red.
+         The <h1> carries a text label so screen readers say "eRisk" instead
+         of spelling out each letter. aria-hidden hides the separate letters.
+         ==================================================================== -->
+    <h1 class="logo" aria-label="eRisk">
+      <span class="letter black" aria-hidden="true">e</span>
+      <span class="letter red"   aria-hidden="true">R</span>
+      <span class="letter black" aria-hidden="true">i</span>
+      <span class="letter black" aria-hidden="true">s</span>
+      <span class="letter black" aria-hidden="true">k</span>
+    </h1>
+
+    <!-- ====================================================================
+         TAGLINES: the firm's description in French, English and Spanish.
+         The red letters are the initials of "Technologies de l'Information"
+         (TI), or "Information Technology" (IT) in English.
+         Each line is split into two "halves" so that a long line breaks
+         between them on narrow screens, never in the middle of a phrase.
+         ==================================================================== -->
+    <div class="taglines">
+
+      <p class="tagline" lang="fr">
+        <span class="half">
+          <span class="word">Droit</span>
+          <span class="word">des</span>
+          <span class="word">Affaires</span>
+        </span>
+        <span class="half">
+          <span class="word">et</span>
+          <span class="word">des</span>
+          <span class="word"><span class="red">T</span>echnologies</span>
+          <span class="word">de</span>
+          <span class="word">l’<span class="red">I</span>nformation</span>
+        </span>
+      </p>
+
+      <p class="tagline" lang="en">
+        <span class="half">
+          <span class="word">Business</span>
+          <span class="word">and</span>
+        </span>
+        <span class="half">
+          <span class="word"><span class="red">I</span>nformation</span>
+          <span class="word"><span class="red">T</span>echnology</span>
+          <span class="word">Law</span>
+        </span>
+      </p>
+
+      <p class="tagline" lang="es">
+        <span class="half">
+          <span class="word">Derecho</span>
+          <span class="word">Empresarial</span>
+          <span class="word">y</span>
+          <span class="word">de</span>
+          <span class="word">las</span>
+        </span>
+        <span class="half">
+          <span class="word"><span class="red">T</span>ecnologías</span>
+          <span class="word">de</span>
+          <span class="word">la</span>
+          <span class="word"><span class="red">I</span>nformación</span>
+        </span>
+      </p>
+
+      <!-- Contact e-mail. mailto: opens the visitor's e-mail program. -->
+      <p class="tagline email">
+        <a class="word" href="mailto:info@eRisk.ca">info@e<span class="red">R</span>isk.ca</a>
+      </p>
+
+    </div>
+
+    <!-- ====================================================================
+         LANGUAGE CHOICE: three links, one per language.
+         - The label of each link is written in its own language, with its own
+           lang attribute, so screen readers pronounce it correctly.
+         - The links point to the home page of each language. Write the full
+           file name (index.html) so the links also work when the site is
+           opened from a computer folder, not only from the web.
+         - landing.js highlights the one matching the browser language.
+         - The nav label lists "language" in the three languages.
+         ==================================================================== -->
+    <nav class="choose" aria-label="Langue / Language / Idioma">
+      <ul class="choose__list">
+        <li><a class="choose__link" href="fr/index.html" lang="fr" hreflang="fr">Français</a></li>
+        <li><a class="choose__link" href="en/index.html" lang="en" hreflang="en">English</a></li>
+        <li><a class="choose__link" href="es/index.html" lang="es" hreflang="es">Español</a></li>
+      </ul>
+    </nav>
+
+  </main>
+
+</body>
+</html>

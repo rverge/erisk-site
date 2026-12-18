@@ -1,0 +1,1394 @@
+/* ==========================================================================
+   eRisk — shared stylesheet
+   File: assets/css/style.css
+   Used by: every page of the site (fr/, en/, es/).
+
+   HOW TO READ THIS FILE
+   - Each numbered section below styles one part of the page.
+   - Every group of rules has a comment saying what it does.
+   - To change the look of the whole site, edit section 1 (design tokens):
+     colors, fonts and spacing are defined once and reused everywhere.
+
+   SECURITY NOTES
+   - This file loads no fonts, images or code from other websites. Nothing
+     here contacts a third party, so visitors' browsers send no data to
+     anyone but your own host.
+   - The pages use a Content-Security-Policy that only allows styles from
+     this file ('self'), so there are no style="..." attributes in the HTML.
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. DESIGN TOKENS
+   "Custom properties" (variables). A value defined here as --name is used
+   elsewhere as var(--name). Change a value here and it changes everywhere.
+   ========================================================================== */
+:root {
+  /* Burgundy scale, from darkest to lightest.
+     700 is the exact red of the "R" in the eRisk logo (#7B001C). */
+  --burgundy-900: #3d000e;
+  --burgundy-800: #5a0015;
+  --burgundy-700: #7b001c;   /* THE brand red */
+  --burgundy-600: #9c1a38;   /* focus ring on white backgrounds */
+  --burgundy-300: #e0a0ae;   /* light burgundy, readable on black */
+  --burgundy-100: #f6e4e8;   /* very light tint, used for soft fills */
+  --burgundy-50:  #fbf5f6;   /* lightest tint, used for section backgrounds */
+
+  /* The brand red is too dark to read on black (it is the same red, but
+     the logo must stay legible in the footer), so on black backgrounds
+     the "R" of the logo uses this lighter red instead. */
+  --red-on-dark: #e0556f;
+
+  /* Neutrals: black, text colors, grey tones and hairline borders. */
+  --black:    #121212;       /* dark sections and footer */
+  --ink:      #1f1b1c;       /* main body text on white */
+  --grey-600: #5e5659;       /* secondary text on white */
+  --grey-400: #8e878a;       /* chart bars and subtle strokes */
+  --line:     #e4d6da;       /* thin divider lines on light backgrounds */
+  --white:    #ffffff;
+
+  /* Color of the keyboard focus ring. Dark sections override it to white. */
+  --focus: var(--burgundy-600);
+
+  /* Font stack: uses the best sans-serif font already installed on the
+     visitor's device (no download needed, so pages load fast and private). */
+  --font: "Avenir Next", "Segoe UI Variable Text", "Segoe UI", "Helvetica Neue",
+          system-ui, -apple-system, Arial, sans-serif;
+
+  /* Font of the logo only: Arial, the same as on the landing page. */
+  --font-logo: Arial, Helvetica, sans-serif;
+
+  /* Layout sizes. clamp(min, preferred, max) lets values scale with the
+     screen width but never go below min or above max. */
+  --container: 72rem;                       /* widest content column */
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);   /* left/right page margin */
+  --space-section: clamp(3rem, 7vw, 5.5rem); /* top/bottom padding of sections */
+  --radius: 6px;                            /* corner rounding of buttons/panels */
+}
+
+
+/* ==========================================================================
+   2. RESET AND BASE
+   Removes inconsistent browser defaults so every browser starts equal.
+   ========================================================================== */
+
+/* Make width/height include padding and borders: easier to reason about. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Stop mobile browsers from silently enlarging text. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Page-wide defaults: font, size, line spacing, colors. */
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1.0625rem;      /* 17px: comfortable reading size */
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--white);
+}
+
+/* Images and drawings never overflow their container. */
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Remove default outer spacing; we set spacing explicitly where needed. */
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+/* Lists used for navigation and layout show no bullets. */
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+/* Links inherit the color of the text around them unless styled below. */
+a {
+  color: inherit;
+}
+
+/* Headings share tight, confident spacing. Sizes are set per component. */
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+
+/* ==========================================================================
+   3. ACCESSIBILITY HELPERS
+   ========================================================================== */
+
+/* Visible ring around whatever element has keyboard focus (Tab key). */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* "Skip to content" link: hidden off-screen until a keyboard user tabs to
+   it, then it appears at the top left. Lets them bypass the menu. */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;                /* parked above the visible page */
+  z-index: 10;
+  padding: 0.75rem 1.1rem;
+  background: var(--white);
+  color: var(--burgundy-700);
+  font-weight: 600;
+  border-radius: var(--radius);
+}
+.skip-link:focus {
+  top: 1rem;                 /* slides into view when focused */
+}
+
+
+/* ==========================================================================
+   4. LAYOUT HELPERS
+   ========================================================================== */
+
+/* Centers content and limits its width; adds side margins on small screens. */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Standard vertical padding for every full-width band of the page. */
+.section {
+  padding-block: var(--space-section);
+}
+
+/* Background variants for sections (background and text colors only). */
+.section--tint {
+  background: var(--burgundy-50);
+}
+.section--dark {
+  background: var(--black);
+  color: var(--white);
+  --focus: var(--white);     /* white focus ring on dark backgrounds */
+}
+
+/* Heading used at the top of each section. */
+.section__title {
+  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+  max-width: 22ch;           /* keeps headlines from stretching too wide */
+}
+
+/* Multi-column layout used by "What we do" and "Where we work".
+   Mobile: stacked rows separated by a thin line.
+   Wide screens (52rem and up, about 830px): three columns side by side. */
+.columns {
+  display: grid;
+  margin-top: 2.5rem;
+}
+.column {
+  padding-block: 2rem;
+  border-top: 1px solid var(--line);
+}
+.column__icon {
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 1.25rem;
+}
+.column__title {
+  font-size: 1.3rem;
+  margin-bottom: 0.6rem;
+}
+.column__text {
+  color: var(--grey-600);
+  max-width: 34ch;
+}
+@media (min-width: 52rem) {
+  .columns {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .column {
+    padding: 0 2rem;                    /* space either side of the divider */
+    border-top: 0;
+    border-left: 1px solid var(--line); /* vertical divider between columns */
+  }
+  .column:first-child {
+    padding-left: 0;                    /* first column aligns with the page edge */
+    border-left: 0;
+  }
+  .column:last-child {
+    padding-right: 0;
+  }
+}
+
+/* Shared icon drawing style: thin burgundy outlines, no fill by default. */
+.icon {
+  fill: none;
+  stroke: var(--burgundy-700);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Light fill used on one icon to show a "slice" (the shared-time idea). */
+.icon__fill {
+  fill: var(--burgundy-100);
+}
+
+
+/* ==========================================================================
+   5. BUTTONS AND LINKS
+   ========================================================================== */
+
+/* Base button shape shared by all variants. min-height keeps the tap
+   target at least 44px tall, the accessibility recommendation. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.7rem 1.4rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+/* Filled burgundy button: the main action on light backgrounds. */
+.btn--primary {
+  background: var(--burgundy-700);
+  color: var(--white);
+}
+.btn--primary:hover {
+  background: var(--burgundy-800);
+}
+
+/* Outlined burgundy button: secondary action on light backgrounds. */
+.btn--outline {
+  border-color: var(--burgundy-700);
+  color: var(--burgundy-700);
+}
+.btn--outline:hover {
+  background: var(--burgundy-100);
+}
+
+/* White filled button: main action on burgundy or black backgrounds. */
+.btn--light {
+  background: var(--white);
+  color: var(--burgundy-700);
+}
+.btn--light:hover {
+  background: var(--burgundy-100);
+}
+
+/* White outlined button: secondary action on burgundy or black backgrounds. */
+.btn--outline-light {
+  border-color: var(--white);
+  color: var(--white);
+}
+.btn--outline-light:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Text link with underline, used under each service description. */
+.link {
+  display: inline-block;
+  margin-top: 1rem;
+  font-weight: 600;
+  color: var(--burgundy-700);
+  text-underline-offset: 0.25em;
+}
+.link:hover {
+  color: var(--burgundy-900);
+}
+
+
+/* ==========================================================================
+   6. HEADER (logo, menu, language switcher)
+   ========================================================================== */
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+}
+
+/* Logo on the left; menu and languages wrap onto a second row on phones. */
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-block: 1rem;
+}
+
+/* THE LOGO. It is plain text, not an image: the letters "eRisk" in Arial
+   regular, black, with the "R" in the brand red. The HTML wraps the R in
+   <span class="wordmark__r">. Because it is text, it stays sharp at any
+   size and needs no image file. */
+.wordmark {
+  font-family: var(--font-logo);
+  font-size: 2.1rem;
+  font-weight: 400;
+  line-height: 1;
+  color: #000000;
+  text-decoration: none;
+}
+.wordmark__r {
+  color: var(--burgundy-700);
+}
+
+/* Menu and language switcher sit side by side, wrapping if space is short. */
+.site-header__nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 2rem;
+}
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+.menu a {
+  display: inline-block;
+  padding-block: 0.4rem;      /* taller click area without changing layout */
+  font-weight: 500;
+  text-decoration: none;
+}
+.menu a:hover {
+  color: var(--burgundy-700);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* Language switcher: FR | EN | ES, small and discreet. */
+.lang {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+}
+.lang a {
+  color: var(--grey-600);
+  text-decoration: none;
+  padding-block: 0.4rem;
+}
+.lang a:hover {
+  color: var(--burgundy-700);
+  text-decoration: underline;
+}
+/* The language currently displayed is bold, burgundy and underlined. */
+.lang a[aria-current="true"] {
+  color: var(--burgundy-700);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+
+/* ==========================================================================
+   7. HERO (first screen of the home page)
+   ========================================================================== */
+
+.hero {
+  padding-block: clamp(3rem, 8vw, 6.5rem);
+}
+
+/* Mobile: one column. Wide screens: headline (wider) beside the panel. */
+.hero__inner {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+}
+@media (min-width: 52rem) {
+  .hero__inner {
+    grid-template-columns: 1.35fr 1fr;
+    gap: 4rem;
+  }
+}
+
+/* Main headline: the largest text on the page. */
+.hero__title {
+  font-size: clamp(2.2rem, 5.2vw, 3.9rem);
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  color: var(--ink);
+}
+
+/* One-to-two-line description under the headline. */
+.hero__lede {
+  margin-top: 1.5rem;
+  max-width: 48ch;
+  font-size: 1.2rem;
+  color: var(--grey-600);
+}
+
+/* Row of two buttons under the description. */
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+/* Burgundy panel showing the firm's name in its three languages. */
+.panel {
+  padding: clamp(1.75rem, 4vw, 2.5rem);
+  background: var(--burgundy-700);
+  color: var(--white);
+  border-radius: var(--radius);
+}
+.panel__line {
+  padding-block: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.28);  /* hairline between lines */
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+.panel__line:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.panel__line:last-child {
+  padding-bottom: 0;
+}
+/* First line (French) is larger and bolder than the other two. */
+.panel__line--main {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+/* English and Spanish lines are slightly softer white. */
+.panel__line--other {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+
+/* ==========================================================================
+   8. FIXED-FEE SECTION (dark band with the comparison drawing)
+   ========================================================================== */
+
+/* Mobile: text above drawing. Wide screens: text left, drawing right. */
+.fee {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+@media (min-width: 52rem) {
+  .fee {
+    grid-template-columns: 1fr 1.1fr;
+    gap: 4rem;
+  }
+}
+
+.fee__text {
+  margin-top: 1.25rem;
+  max-width: 40ch;
+  color: rgba(255, 255, 255, 0.82);
+}
+.fee__action {
+  margin-top: 2rem;
+}
+
+/* The <figure> element has default side margins in browsers; remove them
+   so the drawing lines up with the column. */
+.fee__figure {
+  margin: 0;
+}
+
+/* Small note under the drawing, so it is not mistaken for real figures. */
+.fee__caption {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Drawing parts (the SVG in the HTML uses these class names). */
+.chart__bar--hourly {
+  fill: var(--grey-400);          /* uneven grey bars: unpredictable bills */
+}
+.chart__bar--fixed {
+  fill: var(--burgundy-300);      /* equal light-burgundy bars: fixed fee */
+}
+.chart__axis {
+  stroke: var(--grey-400);        /* the baseline under the bars */
+  stroke-width: 1.5;
+}
+.chart__label {
+  fill: var(--white);
+  font-family: var(--font);
+  font-size: 20px;                /* in drawing units; scales with the SVG */
+  text-anchor: middle;            /* center text on its x position */
+}
+
+
+/* ==========================================================================
+   9. CALL TO ACTION BAND (burgundy, near the bottom)
+   ========================================================================== */
+
+.cta {
+  padding-block: var(--space-section);
+  background: var(--burgundy-700);
+  color: var(--white);
+  --focus: var(--white);
+}
+/* Headline on the left, buttons on the right; wraps on small screens. */
+.cta__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+}
+.cta__title {
+  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+}
+.cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+
+/* ==========================================================================
+   10. FOOTER
+   ========================================================================== */
+
+.site-footer {
+  padding-block: 2.5rem;
+  background: var(--black);
+  color: rgba(255, 255, 255, 0.82);
+  --focus: var(--white);
+  font-size: 0.95rem;
+}
+/* Mobile: stacked. Wide screens: three groups spread across one row. */
+.site-footer__inner {
+  display: grid;
+  gap: 1.5rem;
+}
+@media (min-width: 52rem) {
+  .site-footer__inner {
+    grid-template-columns: 1.4fr 1fr auto;
+    align-items: start;
+    gap: 2rem;
+  }
+}
+/* Footer logo: same letters as the header, white on black, with the "R"
+   in the lighter red so that it remains readable. */
+.site-footer__brand {
+  font-family: var(--font-logo);
+  font-size: 1.9rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--white);
+}
+.site-footer__brand .wordmark__r {
+  color: var(--red-on-dark);
+}
+.site-footer__tagline {
+  margin-top: 0.5rem;
+  max-width: 36ch;
+}
+.site-footer a {
+  color: var(--white);
+  text-underline-offset: 0.25em;
+}
+/* Language links in the footer stay light on the dark background. */
+.site-footer .lang a {
+  color: rgba(255, 255, 255, 0.82);
+}
+.site-footer .lang a[aria-current="true"] {
+  color: var(--white);
+}
+.site-footer__legal {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+
+/* ==========================================================================
+   11. INNER PAGES: MENU, TITLE BLOCK, TEXT-AND-FIGURE LAYOUT
+   Parts used by the pages other than the home page.
+   ========================================================================== */
+
+/* In the main menu, the page being viewed is underlined in the brand red.
+   (The HTML marks it with aria-current="page", which screen readers also
+   announce as "current page".) No weight change, so the menu never shifts. */
+.menu a[aria-current="page"] {
+  color: var(--burgundy-700);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+/* Title block at the top of each inner page: headline + one short sentence. */
+.page-hero {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2rem, 4vw, 3rem);
+}
+.page-hero__title {
+  max-width: 20ch;
+  font-size: clamp(2rem, 4.6vw, 3.3rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.page-hero__lede {
+  margin-top: 1.25rem;
+  max-width: 52ch;
+  font-size: 1.2rem;
+  color: var(--grey-600);
+}
+
+/* Text on one side, drawing on the other (stacked on phones).
+   Same idea as .fee, but for light backgrounds. */
+.split {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+@media (min-width: 52rem) {
+  .split {
+    grid-template-columns: 1fr 1.1fr;
+    gap: 4rem;
+  }
+}
+.split__text {
+  margin-top: 1.25rem;
+  max-width: 40ch;
+  color: var(--grey-600);
+}
+.split__action {
+  margin-top: 2rem;
+}
+.split__figure {
+  margin: 0;                 /* remove the browser's default <figure> margins */
+}
+
+/* Drawing of three overlapping circles (law, business, technology), with the
+   logo where all three meet. Used on the information technology law page.
+   Each circle is semi-transparent so the overlaps appear darker. */
+.venn__a {                   /* law: burgundy */
+  fill: var(--burgundy-600);
+  fill-opacity: 0.16;
+  stroke: var(--burgundy-700);
+  stroke-width: 2;
+}
+.venn__b {                   /* business: grey */
+  fill: #8e878a;
+  fill-opacity: 0.2;
+  stroke: var(--grey-600);
+  stroke-width: 2;
+}
+.venn__c {                   /* technology: black */
+  fill: #121212;
+  fill-opacity: 0.1;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.venn__label {
+  fill: var(--ink);
+  font-family: var(--font);
+  font-size: 18px;           /* in drawing units; scales with the SVG */
+  font-weight: 600;
+  text-anchor: middle;
+}
+/* The logo written in the middle of the drawing. */
+.venn__logo {
+  fill: #000000;
+  font-family: var(--font-logo);
+  font-size: 22px;
+  text-anchor: middle;
+}
+.venn__r {
+  fill: var(--burgundy-700);
+}
+
+
+/* ==========================================================================
+   12. SERVICE ROWS AND NUMBERED STEPS
+   ========================================================================== */
+
+/* A "topic" is one row: icon and title on the left, list on the right.
+   On phones the list drops under the title. Thin lines separate the rows. */
+.topic {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: 2.5rem;
+  border-top: 1px solid var(--line);
+}
+.topic:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.topic__title {
+  font-size: 1.4rem;
+  max-width: 16ch;
+}
+@media (min-width: 52rem) {
+  .topic {
+    grid-template-columns: minmax(14rem, 1fr) 2fr;
+    gap: 3rem;
+  }
+}
+
+/* The list inside a topic: one service per line, thin line between them. */
+.items {
+  display: grid;
+}
+.item {
+  padding-block: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+.item:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.item__name {
+  font-weight: 600;
+}
+/* Optional short explanation under the name of a service. */
+.item__desc {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--grey-600);
+}
+
+/* Numbered steps. Unlike decoration, the numbers are real here: the steps
+   happen in this order. The number comes from a CSS counter, so the HTML
+   only holds the text. */
+.steps {
+  display: grid;
+  gap: 2rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;       /* start counting at zero for this list */
+}
+.step {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem 1.25rem;
+  align-items: start;
+  counter-increment: step;   /* add one for each step */
+}
+/* The burgundy circle containing the number. */
+.step::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--burgundy-700);
+  color: var(--white);
+  font-weight: 700;
+}
+.step__title {
+  margin-bottom: 0.35rem;
+  font-size: 1.2rem;
+}
+.step__text {
+  max-width: 30ch;
+  color: var(--grey-600);
+}
+/* Wide screens: three steps side by side, number above the text. */
+@media (min-width: 52rem) {
+  .steps {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+  }
+  .step {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==========================================================================
+   13. CONTACT PAGE
+   ========================================================================== */
+
+/* E-mail address (large) on the left, envelope drawing on the right. */
+.contact {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+@media (min-width: 52rem) {
+  .contact {
+    grid-template-columns: 1.6fr 1fr;
+    gap: 4rem;
+  }
+}
+.contact__mail {
+  display: inline-block;
+  font-size: clamp(1.6rem, 4.4vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--burgundy-700);
+  text-underline-offset: 0.2em;
+}
+.contact__mail:hover {
+  color: var(--burgundy-900);
+}
+.contact__hint {
+  margin-top: 1rem;
+  max-width: 44ch;
+  color: var(--grey-600);
+}
+.contact__icon {
+  width: 6rem;
+  height: 6rem;
+}
+
+
+/* ==========================================================================
+   14. SMALL HELPERS AND EXPANDABLE LISTS
+   ========================================================================== */
+
+/* Text for screen readers only (for example "opens in a new tab" after a
+   link). It is hidden visually but still announced. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* A short grey sentence under a section, for example "And other usual legal
+   needs." */
+.section__note {
+  margin-top: 2rem;
+  max-width: 52ch;
+  font-size: 1.1rem;
+  color: var(--grey-600);
+}
+
+/* A wider limit for long headlines. */
+.section__title--wide {
+  max-width: 32ch;
+}
+
+/* One short sentence under the title of a topic (left column). */
+.topic__intro {
+  margin-top: 0.6rem;
+  max-width: 24ch;
+  font-size: 0.95rem;
+  color: var(--grey-600);
+}
+
+/* Right-hand side of a topic: the visible list, then "see all services".
+   <details> is a built-in browser feature: it opens and closes with a click
+   or the keyboard, with no script. */
+.topic__body {
+  min-width: 0;              /* lets long words wrap instead of widening the page */
+}
+.more__summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-block: 0.9rem;
+  border-top: 1px solid var(--line);
+  font-weight: 600;
+  color: var(--burgundy-700);
+  cursor: pointer;
+  list-style: none;          /* hides the default triangle (Firefox, Chrome) */
+}
+.more__summary::-webkit-details-marker {
+  display: none;             /* hides the default triangle (Safari) */
+}
+/* A plus sign that becomes a minus sign when the list is open. */
+.more__summary::before {
+  content: "+";
+  width: 1.1rem;
+  text-align: center;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+.more[open] .more__summary::before {
+  content: "\2212";
+}
+.more__summary:hover {
+  color: var(--burgundy-900);
+}
+/* Services inside the open list continue the thin lines. */
+.more__items .item:first-child {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+
+/* Links inside a service description (for example "See Privacy"). */
+.item__desc a {
+  color: var(--burgundy-700);
+  text-underline-offset: 0.2em;
+}
+
+/* Four columns instead of three (the four roles of fractional counsel). */
+@media (min-width: 52rem) {
+  .columns--four {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .columns--four .column {
+    padding: 0 1.25rem;
+  }
+  .columns--four .column:first-child {
+    padding-left: 0;
+  }
+  .columns--four .column:last-child {
+    padding-right: 0;
+  }
+}
+
+
+/* ==========================================================================
+   15. HOME PAGE: BILLING FORMULAS LIST (inside the dark band)
+   ========================================================================== */
+.fee__formulas {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fee__formula {
+  padding-block: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+.fee__formula:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.fee__formula:last-child {
+  padding-bottom: 0;
+}
+.fee__formula-name {
+  display: block;
+  font-weight: 700;
+  color: var(--white);
+}
+.fee__formula-desc {
+  display: block;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+
+/* ==========================================================================
+   16. FRACTIONAL COUNSEL PAGE: EXAMPLE PACKAGES
+   Three side-by-side tiers (stacked on phones). The amounts are examples.
+   ========================================================================== */
+.plans {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+@media (min-width: 52rem) {
+  .plans {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.plan {
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--burgundy-700);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+.plan__hours {
+  font-size: 1.2rem;
+}
+.plan__price {
+  margin-top: 0.75rem;
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--burgundy-700);
+}
+.plan__list {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1.25rem 0 1.75rem;
+  padding: 0;
+  list-style: none;
+}
+/* Each included service has a small check mark drawn with borders. */
+.plan__item {
+  position: relative;
+  padding-left: 1.6rem;
+}
+.plan__item::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 0.3em;
+  width: 0.45rem;
+  height: 0.8rem;
+  border: solid var(--burgundy-700);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+/* "Everything in the previous package, plus:" has no check mark. */
+.plan__item--lead {
+  padding-left: 0;
+  font-weight: 600;
+}
+.plan__item--lead::before {
+  display: none;
+}
+/* Pushes the button to the bottom so the three buttons line up. */
+.plan__action {
+  margin-top: auto;
+}
+.plans__note {
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+  color: var(--grey-600);
+}
+
+
+/* ==========================================================================
+   17. FEES PAGE: ONE ROW PER BILLING FORMULA (text and small drawing)
+   ========================================================================== */
+.formula {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  padding-block: 2.5rem;
+  border-top: 1px solid var(--line);
+}
+.formula:last-child {
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 52rem) {
+  .formula {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+}
+.formula__title {
+  font-size: 1.6rem;
+}
+.formula__text {
+  margin-top: 0.75rem;
+  max-width: 40ch;
+}
+/* "Ideal when..." sentence, marked by a thin red line on the left. */
+.formula__fit {
+  margin-top: 1.25rem;
+  max-width: 40ch;
+  padding-left: 1rem;
+  border-left: 3px solid var(--burgundy-700);
+  color: var(--grey-600);
+}
+.formula__fit a {
+  color: var(--burgundy-700);
+  text-underline-offset: 0.2em;
+}
+.formula__figure {
+  margin: 0;
+}
+.formula__caption {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--grey-600);
+}
+
+/* Drawing parts for light backgrounds (the SVGs use these class names). */
+.schema__var   { fill: var(--grey-400); }         /* uneven bars: costs that vary */
+.schema__brand { fill: var(--burgundy-700); }     /* solid bars: fixed or used */
+.schema__empty {                                   /* outlined squares: remaining hours */
+  fill: none;
+  stroke: var(--burgundy-700);
+  stroke-width: 2;
+}
+.schema__axis {
+  stroke: var(--grey-400);
+  stroke-width: 1.5;
+}
+.schema__dot {
+  fill: var(--burgundy-700);
+}
+.schema__text {
+  fill: var(--ink);
+  font-family: var(--font);
+  font-size: 20px;           /* in drawing units; scales with the SVG */
+  text-anchor: middle;
+}
+.schema__text--start {
+  text-anchor: start;
+}
+.schema__text--end {
+  text-anchor: end;
+}
+.schema__text--on-brand {
+  fill: var(--white);
+  font-weight: 700;
+}
+
+
+/* ==========================================================================
+   18. IT LAW PAGE: LAWS AND STANDARDS BAND
+   ========================================================================== */
+/* Columns of equal width that wrap by themselves: as many as fit,
+   each at least 13rem wide. */
+.frameworks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+.framework__title {
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--burgundy-700);
+  font-size: 1.1rem;
+}
+.framework__list {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+  font-size: 0.95rem;
+  color: var(--grey-600);
+}
+
+
+/* ==========================================================================
+   19. ILLUSTRATIONS AND LINKS TO LAWS AND STANDARDS
+   ========================================================================== */
+
+/* Every illustration is an inline drawing of 240 x 160 units that scales to
+   the width of its container. Line classes come FIRST (they set "no fill"),
+   so a shape that has both a fill class and a line class keeps its fill. */
+.illus {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ill-s, .ill-sb, .ill-sw, .ill-sm, .ill-sl, .ill-sw2 {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ill-sb  { stroke: var(--burgundy-700); }               /* burgundy line */
+.ill-sw  { stroke: #ffffff; stroke-width: 4; }          /* white line */
+.ill-sw2 { stroke: #ffffff; stroke-width: 2.5; }        /* thin white line */
+.ill-sm  { stroke: var(--burgundy-300); }               /* rose line */
+.ill-sl  { stroke-width: 8; }                           /* thick black line */
+.ill-join {                                             /* rounded corners on a filled shape */
+  stroke: var(--burgundy-700);
+  stroke-width: 10;
+  stroke-linejoin: round;
+}
+/* Fills */
+.ill-t { fill: var(--burgundy-100); }
+.ill-m { fill: var(--burgundy-300); }
+.ill-b { fill: var(--burgundy-700); }
+.ill-k { fill: var(--ink); }
+.ill-w { fill: #ffffff; }
+
+/* Size of an illustration in each place it appears. */
+.topic .illus {
+  max-width: 14rem;
+  margin-bottom: 1.25rem;
+}
+.column__illus {
+  max-width: 13rem;
+  margin: 0 0 1.25rem;
+}
+.contact__illus {
+  max-width: 17rem;
+  justify-self: center;
+}
+
+/* Acronym of a law or standard: the full name shows on hover (title) and
+   a click opens the official source in a new tab. */
+.law {
+  color: var(--burgundy-700);
+  text-underline-offset: 0.2em;
+}
+.law:hover {
+  color: var(--burgundy-900);
+}
+abbr[title] {
+  text-decoration: none;     /* the link underline is enough */
+  cursor: help;
+}
+
+
+/* ==========================================================================
+   20. REDUCED MOTION
+   Visitors who asked their device to limit animation get none: the only
+   motion on this site is the small color fade on buttons, switched off here.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   21. PHONE MENU
+   On phones the menu is a clearly labelled "Menu" button (three bars) at the
+   top right. It opens a full-width panel with the five pages in large text,
+   the current page in burgundy, and the language choice at the bottom.
+   It is built on <details>/<summary>, so it needs no JavaScript.
+   On wide screens (52rem and up) the button is hidden and the usual
+   horizontal menu is shown instead.
+   ========================================================================== */
+
+/* The header is the anchor for the panel that drops down from it. */
+.site-header {
+  position: relative;
+}
+
+/* Phones: hide the horizontal menu and language row, show the button. */
+.site-header__nav {
+  display: none;
+}
+.site-header__inner {
+  flex-wrap: nowrap;          /* logo and button stay on one row */
+}
+
+/* The <details> itself takes no space of its own; the panel is positioned
+   against the header, not against this element. */
+.mnav {
+  position: static;
+}
+
+/* The button: burgundy outline, 3 bars + the word "Menu", 44px tall. */
+.mnav__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 1rem;
+  border: 2px solid var(--burgundy-700);
+  border-radius: 0.4rem;
+  background: var(--white);
+  color: var(--burgundy-700);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;           /* removes the default triangle */
+  user-select: none;
+}
+.mnav__button::-webkit-details-marker {
+  display: none;              /* same, for Safari */
+}
+.mnav__icon {
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+/* Closed: bars + "Menu". Open: cross + "Fermer" (the button turns burgundy). */
+.mnav__icon--cross,
+.mnav__label--cross {
+  display: none;
+}
+.mnav[open] .mnav__icon--bars,
+.mnav[open] .mnav__label--bars {
+  display: none;
+}
+.mnav[open] .mnav__icon--cross {
+  display: block;
+}
+.mnav[open] .mnav__label--cross {
+  display: inline;
+}
+.mnav[open] .mnav__button {
+  background: var(--burgundy-700);
+  color: var(--white);
+}
+
+/* The panel: full width, directly under the header. */
+.mnav__panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  padding: 0.5rem var(--gutter) 1.5rem;
+  background: var(--white);
+  border-bottom: 3px solid var(--burgundy-700);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+}
+
+/* Large, easy-to-tap page links separated by thin lines. */
+.mnav__list a {
+  display: block;
+  padding: 1rem 0.25rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+/* The page being viewed: burgundy, bold, with a burgundy bar on the left. */
+.mnav__list a[aria-current="page"] {
+  padding-left: 0.85rem;
+  border-left: 4px solid var(--burgundy-700);
+  color: var(--burgundy-700);
+  font-weight: 700;
+}
+
+/* Language choice at the bottom of the panel: three wide tap targets. */
+.mnav__lang {
+  margin-top: 1.25rem;
+}
+.mnav__lang .lang {
+  gap: 0.5rem;
+  font-size: 1.05rem;
+}
+.mnav__lang .lang li {
+  flex: 1;
+}
+.mnav__lang .lang a {
+  display: block;
+  padding: 0.7rem 0;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  text-align: center;
+}
+.mnav__lang .lang a[aria-current="true"] {
+  border-color: var(--burgundy-700);
+  background: var(--burgundy-700);
+  color: var(--white);
+  text-decoration: none;
+}
+
+/* Wide screens: the phone button disappears, the usual menu comes back. */
+@media (min-width: 52rem) {
+  .mnav {
+    display: none;
+  }
+  .site-header__nav {
+    display: flex;
+  }
+  .site-header__inner {
+    flex-wrap: wrap;
+  }
+}

@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  eRisk — French information technology law page (fr/droit-des-ti.html)
+  Style: ../assets/css/style.css (shared by all pages)
+
+  HOW TO READ THIS FILE
+  - Comments like this one explain what each block does. Browsers ignore them.
+  - Text that visitors read is in French. Comments are in English.
+  - No scripts and no outside resources are used: the page is plain HTML and
+    one stylesheet from your own site. The only link to another website is
+    the booking page (opens in a new tab, see the buttons).
+  - The header and the footer are identical on every page of the site.
+  ============================================================================
+-->
+<!-- lang="fr" tells browsers, screen readers and search engines the page language. -->
+<html lang="fr">
+<head>
+  <!-- Character encoding: lets accents (é, è, à, ç) display correctly. -->
+  <meta charset="utf-8">
+
+  <!-- Makes the page scale properly on phones and tablets. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Title shown in the browser tab and in search results. -->
+  <title>Droit des technologies de l’information | eRisk</title>
+
+  <!-- Short description shown by search engines under the title. -->
+  <meta name="description" content="Contrats technologiques, vie privée, cybersécurité, intelligence artificielle et gestion des incidents : des juristes qui maîtrisent le droit, les affaires et la technologie.">
+
+  <!--
+    SECURITY: Content-Security-Policy. It tells the browser exactly what this
+    page may load, and blocks everything else (injected scripts, tracking
+    pixels, hidden frames).
+      default-src 'none'  : block everything by default
+      style-src 'self'    : stylesheets only from this same website
+      img-src 'self' data:: images only from this website (or embedded data)
+      font-src 'self'     : fonts only from this website
+      script-src 'none'   : no JavaScript at all runs on this page
+      base-uri 'self'     : stops attackers from changing how links resolve
+      form-action 'none'  : this page has no forms (pages with forms will
+                            use 'self' so they can submit to this website)
+    Links to other websites (the booking page) are not affected by this policy.
+    Note: the "frame-ancestors" rule (blocks other sites from embedding this
+    page) cannot be set in a meta tag. It will be set at the server level.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; script-src 'none'; base-uri 'self'; form-action 'none'">
+
+  <!-- Privacy: when a visitor clicks a link to another site, only the site
+       name (not the full page address) is shared with it. -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- Color of the browser toolbar on some phones: the brand red. -->
+  <meta name="theme-color" content="#7B001C">
+
+  <!-- The shared stylesheet. The path ../ means "go up one folder". -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+
+  <!-- Search engines: the canonical address of this page and its
+       translations (fr, en, es). x-default is the language-choice landing page. -->
+  <link rel="canonical" href="https://www.e-risk.ca/fr/droit-des-ti.html">
+  <link rel="alternate" hreflang="fr" href="https://www.e-risk.ca/fr/droit-des-ti.html">
+  <link rel="alternate" hreflang="en" href="https://www.e-risk.ca/en/it-law.html">
+  <link rel="alternate" hreflang="es" href="https://www.e-risk.ca/es/derecho-ti.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.e-risk.ca/">
+</head>
+<body>
+
+  <!-- Accessibility: keyboard users can jump straight past the menu. -->
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+  <!-- ====================================================================
+       HEADER: logo, main menu and language switcher
+       ==================================================================== -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+
+      <!-- LOGO, linking to the home page. It is text: "eRisk" with the R in
+           red (the span). aria-label gives screen readers a clean name. -->
+      <a class="wordmark" href="index.html" aria-label="eRisk, accueil">e<span class="wordmark__r">R</span>isk</a>
+
+      <!-- PHONE MENU (hidden on wide screens). A <details> element is a
+           built-in browser "Menu" button that opens and closes a panel,
+           with no JavaScript. It opens a full-width panel containing the
+           five pages in large text and the language choice at the bottom. -->
+      <details class="mnav">
+        <summary class="mnav__button">
+          <svg class="mnav__icon mnav__icon--bars" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="mnav__icon mnav__icon--cross" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          <span class="mnav__label mnav__label--bars">Menu</span>
+          <span class="mnav__label mnav__label--cross">Fermer</span>
+        </summary>
+        <div class="mnav__panel">
+          <nav aria-label="Navigation principale">
+            <ul class="mnav__list">
+              <li><a href="droit-des-affaires.html">Droit des affaires</a></li>
+              <li><a href="droit-des-ti.html" aria-current="page">Droit des TI</a></li>
+              <li><a href="conseil-temps-partage.html">Service-conseil à temps partagé</a></li>
+              <li><a href="honoraires.html">Honoraires</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </nav>
+          <div class="mnav__lang">
+            <nav aria-label="Choix de la langue">
+          <ul class="lang">
+            <li><a href="droit-des-ti.html" lang="fr" hreflang="fr" aria-current="true" aria-label="Français">FR</a></li>
+            <li><a href="../en/it-law.html" lang="en" hreflang="en" aria-label="English">EN</a></li>
+            <li><a href="../es/derecho-ti.html" lang="es" hreflang="es" aria-label="Español">ES</a></li>
+          </ul>
+        </nav>
+          </div>
+        </div>
+      </details>
+
+      <div class="site-header__nav">
+
+        <!-- Main menu. aria-current="page" marks the page being viewed:
+             it is underlined in red and announced by screen readers. -->
+        <nav aria-label="Navigation principale">
+          <ul class="menu">
+            <li><a href="droit-des-affaires.html">Droit des affaires</a></li>
+            <li><a href="droit-des-ti.html" aria-current="page">Droit des TI</a></li>
+            <li><a href="conseil-temps-partage.html">Service-conseil à temps partagé</a></li>
+            <li><a href="honoraires.html">Honoraires</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <!-- Language switcher. aria-current marks the language displayed. -->
+        <nav aria-label="Choix de la langue">
+          <ul class="lang">
+            <li><a href="droit-des-ti.html" lang="fr" hreflang="fr" aria-current="true" aria-label="Français">FR</a></li>
+            <li><a href="../en/it-law.html" lang="en" hreflang="en" aria-label="English">EN</a></li>
+            <li><a href="../es/derecho-ti.html" lang="es" hreflang="es" aria-label="Español">ES</a></li>
+          </ul>
+        </nav>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- id="contenu" is the target of the "skip to content" link above. -->
+  <main id="contenu">
+
+    <!-- ==================================================================
+         TITLE BLOCK: headline and one short sentence, with a drawing of
+         three overlapping circles: three areas of expertise (law, business,
+         technology) with eRisk where they all meet.
+         ================================================================== -->
+    <section class="page-hero">
+      <div class="container split">
+
+        <div>
+          <h1 class="page-hero__title">Le droit au rythme de la technologie.</h1>
+          <p class="page-hero__lede">Nous réunissons trois expertises : le droit, les affaires et la technologie.</p>
+        </div>
+
+        <figure class="split__figure">
+          <!-- role="img" plus aria-labelledby gives screen readers a text
+               equivalent of the drawing. -->
+          <svg viewBox="0 0 460 330" role="img" aria-labelledby="venn-title venn-desc">
+            <title id="venn-title">Droit, affaires et technologie</title>
+            <desc id="venn-desc">Trois cercles qui se chevauchent, un pour chaque expertise : le droit, les affaires et la technologie. eRisk se trouve au centre, là où les trois se croisent.</desc>
+            <circle class="venn__a" cx="230" cy="112" r="105"/>   <!-- law circle (top) -->
+            <circle class="venn__b" cx="170" cy="216" r="105"/>   <!-- business circle (bottom left) -->
+            <circle class="venn__c" cx="290" cy="216" r="105"/>   <!-- technology circle (bottom right) -->
+            <text class="venn__label" x="230" y="64">Droit</text>
+            <text class="venn__label" x="124" y="256">Affaires</text>
+            <text class="venn__label" x="326" y="258">Technologie</text>
+            <text class="venn__logo" x="230" y="184">e<tspan class="venn__r">R</tspan>isk</text>
+          </svg>
+        </figure>
+
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SERVICES, in five topics (one row each). Each topic shows its main
+         services and folds the rest under "Voir tous les services".
+         The id of each topic is the target of links from other places.
+         ================================================================== -->
+    <section class="section">
+      <div class="container">
+
+        <!-- Topic 1: technology contracts, grouped in five families -->
+        <div class="topic" id="contrats-technologiques">
+          <div>
+            <svg class="illus" viewBox="0 0 240 160" aria-hidden="true" focusable="false">
+              <!-- soft background disc -->
+              <circle class="ill-t" cx="120" cy="82" r="66"/>
+              <!-- agreement sheet with code symbols -->
+              <rect class="ill-w ill-s" x="52" y="28" width="88" height="106" rx="6"/>
+              <path class="ill-sb" d="M82 66l-16 16 16 16"/>
+              <path class="ill-sb" d="M112 66l16 16-16 16"/>
+              <path class="ill-s" d="M104 62l-10 40"/>
+              <path class="ill-sm" d="M66 116h60"/>
+              <!-- cloud made of circles and a base -->
+              <circle class="ill-b" cx="168" cy="68" r="14"/>
+              <circle class="ill-b" cx="186" cy="58" r="18"/>
+              <circle class="ill-b" cx="204" cy="72" r="12"/>
+              <rect class="ill-b" x="162" y="66" width="50" height="20"/>
+              <!-- data going up and down -->
+              <path class="ill-s" stroke-dasharray="4 5" d="M178 96v30M196 126V96"/>
+            </svg>
+            <h2 class="topic__title">Contrats technologiques</h2>
+            <p class="topic__intro">Négociation, rédaction, révision et renouvellement.</p>
+          </div>
+          <div class="topic__body">
+            <ul class="items">
+            <li class="item">
+              <span class="item__name">Développement et licences</span>
+              <span class="item__desc">Logiciels et solutions sur mesure, licences (dont open source), collaboration, propriété intellectuelle</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Infonuagique et hébergement</span>
+              <span class="item__desc">Contrats SaaS, PaaS et IaaS, hébergement, soutien et entretien, externalisation</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Conditions en ligne et abonnements</span>
+              <span class="item__desc">Conditions d’utilisation et de service, licences d’utilisateur final, abonnements, traitement des paiements</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Contenu et marketing</span>
+              <span class="item__desc">Créateurs de contenu, influenceurs, distribution de contenu</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Distribution et partenariats</span>
+              <span class="item__desc">Revente de technologies, centres d’appels, contrats-cadres de services, services professionnels</span>
+            </li>
+            </ul>
+          <!-- Unfolds on click or Enter/Space: built-in browser feature, no script. -->
+          <details class="more">
+            <summary class="more__summary">Voir tous les services</summary>
+            <ul class="items more__items">
+            <li class="item">
+              <span class="item__name">Brevets technologiques et droits d’auteur</span>
+              <span class="item__desc">Protéger et valoriser vos innovations et votre code</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Contrats d’expertise judiciaire</span>
+              <span class="item__desc">Encadrer la mission d’un expert technique dans un litige</span>
+            </li>
+            </ul>
+          </details>
+          </div>
+        </div>
+
+
+        <!-- Topic 2: privacy -->
+        <div class="topic" id="vie-privee">
+          <div>
+            <svg class="illus" viewBox="0 0 240 160" aria-hidden="true" focusable="false">
+              <!-- soft background disc -->
+              <circle class="ill-t" cx="120" cy="82" r="66"/>
+              <!-- padlock -->
+              <path class="ill-sl" d="M100 74V58a20 20 0 0 1 40 0v16"/>
+              <rect class="ill-b" x="88" y="72" width="64" height="56" rx="8"/>
+              <circle class="ill-w" cx="120" cy="96" r="7"/>
+              <rect class="ill-w" x="117" y="100" width="6" height="14"/>
+              <!-- two personal data cards linked to the lock -->
+              <rect class="ill-w ill-s" x="28" y="44" width="40" height="28" rx="4"/>
+              <circle class="ill-b" cx="40" cy="55" r="4.5"/>
+              <path class="ill-sm" d="M50 54h12M36 64h26"/>
+              <rect class="ill-w ill-s" x="172" y="100" width="40" height="28" rx="4"/>
+              <circle class="ill-b" cx="184" cy="111" r="4.5"/>
+              <path class="ill-sm" d="M194 110h12M180 120h26"/>
+              <path class="ill-s" stroke-dasharray="3 5" d="M68 66l20 12M172 108l-20-4"/>
+            </svg>
+            <h2 class="topic__title">Vie privée</h2>
+            <p class="topic__intro">Selon les lois applicables au Québec, au Canada et ailleurs.</p>
+          </div>
+          <div class="topic__body">
+            <ul class="items">
+            <li class="item">
+              <span class="item__name">Programme de protection des données et de vie privée</span>
+              <span class="item__desc">Structurer votre gouvernance et vos responsabilités en matière de renseignements personnels</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Politiques et avis de confidentialité</span>
+              <span class="item__desc">Pour vos clients et vos employés</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Évaluations des facteurs relatifs à la vie privée (EFVP) et analyses d’impact</span>
+              <span class="item__desc">Évaluer les risques avant de lancer un projet ou un transfert de données</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Audits de conformité</span>
+              <span class="item__desc">Mesurer votre conformité et corriger les écarts</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Ententes de protection et de transfert de données (DPA, DTA)</span>
+              <span class="item__desc">Encadrer les échanges de données avec vos fournisseurs et partenaires</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Protection dès la conception et par défaut</span>
+              <span class="item__desc">Intégrer la vie privée dès le départ dans vos produits et services</span>
+            </li>
+            </ul>
+          <!-- Unfolds on click or Enter/Space: built-in browser feature, no script. -->
+          <details class="more">
+            <summary class="more__summary">Voir tous les services</summary>
+            <ul class="items more__items">
+            <li class="item">
+              <span class="item__name">Consentement et gestion des témoins (cookies)</span>
+              <span class="item__desc">Obtenir un consentement valide et gérer vos témoins en ligne</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Registre des activités de traitement (ROPA)</span>
+              <span class="item__desc">Documenter comment vous utilisez les renseignements personnels</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Renseignements biométriques</span>
+              <span class="item__desc">Utiliser la biométrie dans le respect de la loi</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Anonymisation et dépersonnalisation</span>
+              <span class="item__desc">Réduire les risques en dépersonnalisant ou en anonymisant les données</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Architecture conforme à la vie privée et à la sécurité</span>
+              <span class="item__desc">Concevoir vos systèmes pour respecter les deux exigences</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Transferts transfrontaliers de données</span>
+              <span class="item__desc">Transférer des données hors Québec ou hors Canada en toute conformité</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Données des employés dans un contexte multinational</span>
+              <span class="item__desc">Gérer les renseignements de vos employés dans plusieurs pays</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Protection des données lors d’une vente, d’une fusion ou d’une acquisition</span>
+              <span class="item__desc">Protéger les renseignements personnels pendant la transaction</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Campagnes de marketing respectueuses de la vie privée</span>
+              <span class="item__desc">Des campagnes efficaces qui respectent les consentements</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Responsable de la vie privée (CPO/DPO) virtuel</span>
+              <span class="item__desc">Voir le <a href="conseil-temps-partage.html">service-conseil à temps partagé</a></span>
+            </li>
+            </ul>
+          </details>
+          </div>
+        </div>
+
+
+        <!-- Topic 3: cybersecurity -->
+        <div class="topic" id="cybersecurite">
+          <div>
+            <svg class="illus" viewBox="0 0 240 160" aria-hidden="true" focusable="false">
+              <!-- soft background disc -->
+              <circle class="ill-t" cx="120" cy="82" r="66"/>
+              <!-- network lines and nodes -->
+              <path class="ill-s" d="M46 50L82 62M46 112l38-16M194 50l-36 12M194 112l-38-16"/>
+              <circle class="ill-w ill-s" cx="40" cy="48" r="8"/>
+              <circle class="ill-w ill-s" cx="40" cy="114" r="8"/>
+              <circle class="ill-w ill-s" cx="200" cy="48" r="8"/>
+              <circle class="ill-w ill-s" cx="200" cy="114" r="8"/>
+              <!-- shield with a keyhole -->
+              <path class="ill-b" d="M120 22l42 15v36c0 28-18 48-42 58-24-10-42-30-42-58V37z"/>
+              <circle class="ill-w" cx="120" cy="68" r="10"/>
+              <path class="ill-w" d="M116 74h8l4 24h-16z"/>
+            </svg>
+            <h2 class="topic__title">Cybersécurité</h2>
+            <p class="topic__intro">À l’intersection du droit, des TI, des risques et de la conformité.</p>
+          </div>
+          <div class="topic__body">
+            <ul class="items">
+            <li class="item">
+              <span class="item__name">Clauses contractuelles de cybersécurité et de protection des données</span>
+              <span class="item__desc">Répartir clairement les responsabilités de sécurité</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Mesures de sécurité raisonnables et adéquates</span>
+              <span class="item__desc">Selon la sensibilité des données et les lois applicables</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Conformité aux normes</span>
+              <span class="item__desc">ISO/IEC 27000, SOC 2, NIST, PCI DSS et autres</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Audits de conformité et évaluations de risques</span>
+              <span class="item__desc">Repérer les lacunes juridiques et techniques</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Gestion des risques liés aux fournisseurs de services</span>
+              <span class="item__desc">Évaluer et encadrer les fournisseurs qui accèdent à vos données</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Liaison entre les services juridiques et informatiques</span>
+              <span class="item__desc">Traduire les exigences juridiques pour les équipes techniques, et l’inverse</span>
+            </li>
+            </ul>
+          <!-- Unfolds on click or Enter/Space: built-in browser feature, no script. -->
+          <details class="more">
+            <summary class="more__summary">Voir tous les services</summary>
+            <ul class="items more__items">
+            <li class="item">
+              <span class="item__name">Politiques et directives</span>
+              <span class="item__desc">Des règles de sécurité claires et applicables</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Analyse des produits, services et solutions de fournisseurs</span>
+              <span class="item__desc">Valider les garanties de sécurité avant d’acheter</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Cybersécurité dans les vérifications diligentes de transactions</span>
+              <span class="item__desc">Évaluer la posture de sécurité de l’entreprise visée</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Formation</span>
+              <span class="item__desc">Employés, direction et conseil d’administration</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Accompagnement pour l’obtention de certifications</span>
+              <span class="item__desc">Se préparer aux audits et obtenir la certification visée</span>
+            </li>
+            </ul>
+          </details>
+          </div>
+        </div>
+
+
+        <!-- Topic 4: artificial intelligence -->
+        <div class="topic" id="ia">
+          <div>
+            <svg class="illus" viewBox="0 0 240 160" aria-hidden="true" focusable="false">
+              <!-- soft background disc -->
+              <circle class="ill-t" cx="120" cy="82" r="66"/>
+              <!-- chip pins -->
+              <path class="ill-s" d="M62 56h16M62 82h16M62 108h16M162 56h16M162 82h16M162 108h16M96 22v16M120 22v16M144 22v16M96 124v16M120 124v16M144 124v16"/>
+              <!-- chip body -->
+              <rect class="ill-b" x="78" y="38" width="84" height="86" rx="10"/>
+              <!-- neural network inside the chip -->
+              <path class="ill-sw2" d="M98 62L120 82M98 100L120 82M142 62L120 82M142 100L120 82M98 62V100M142 62V100"/>
+              <circle class="ill-w" cx="98" cy="62" r="6"/>
+              <circle class="ill-w" cx="98" cy="100" r="6"/>
+              <circle class="ill-w" cx="120" cy="82" r="7"/>
+              <circle class="ill-w" cx="142" cy="62" r="6"/>
+              <circle class="ill-w" cx="142" cy="100" r="6"/>
+              <!-- two small sparkles -->
+              <path class="ill-b" d="M200 30l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+              <path class="ill-m" d="M40 112l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+            </svg>
+            <h2 class="topic__title">Intelligence artificielle</h2>
+            <p class="topic__intro">Encadrer l’usage de l’IA dans votre organisation.</p>
+          </div>
+          <div class="topic__body">
+            <ul class="items">
+            <li class="item">
+              <span class="item__name">Politiques et gouvernance de l’IA</span>
+              <span class="item__desc">Encadrer l’usage de l’IA par vos équipes et vos outils</span>
+            </li>
+            <li class="item">
+              <span class="item__name">L’IA et l’emploi</span>
+              <span class="item__desc">Outils de recrutement, embauche et décisions automatisées</span>
+            </li>
+            <li class="item">
+              <span class="item__name">L’IA dans la prestation de services professionnels</span>
+              <span class="item__desc">Utiliser l’IA dans vos services tout en respectant vos obligations</span>
+            </li>
+            <li class="item">
+              <span class="item__name">L’IA et les fusions-acquisitions</span>
+              <span class="item__desc">Évaluer les risques liés à l’IA de l’entreprise visée</span>
+            </li>
+            <li class="item">
+              <span class="item__name">L’IA et la vie privée, la cybersécurité, la propriété intellectuelle</span>
+              <span class="item__desc">Voir <a href="#vie-privee">Vie privée</a>, <a href="#cybersecurite">Cybersécurité</a> et <a href="droit-des-affaires.html">Droit des affaires</a></span>
+            </li>
+            <li class="item">
+              <span class="item__name">Dans votre secteur</span>
+              <span class="item__desc">Santé et recherche, transport et logistique, commerce international et douanes, services financiers aux consommateurs, divertissement</span>
+            </li>
+            </ul>
+          </div>
+        </div>
+
+
+        <!-- Topic 5: incident management and notification -->
+        <div class="topic" id="incidents">
+          <div>
+            <svg class="illus" viewBox="0 0 240 160" aria-hidden="true" focusable="false">
+              <!-- soft background disc -->
+              <circle class="ill-t" cx="120" cy="82" r="66"/>
+              <!-- warning triangle with exclamation mark -->
+              <path class="ill-b ill-join" d="M120 28L172 114H68z"/>
+              <rect class="ill-w" x="116" y="54" width="8" height="32" rx="4"/>
+              <circle class="ill-w" cx="120" cy="98" r="5"/>
+              <!-- response timeline: prepare, react, notify, protect -->
+              <path class="ill-s" d="M36 142h162"/>
+              <path class="ill-s" d="M190 134l10 8-10 8"/>
+              <circle class="ill-w ill-s" cx="52" cy="142" r="6"/>
+              <circle class="ill-w ill-s" cx="94" cy="142" r="6"/>
+              <circle class="ill-b" cx="136" cy="142" r="6"/>
+              <circle class="ill-b" cx="178" cy="142" r="6"/>
+            </svg>
+            <h2 class="topic__title">Gestion des incidents</h2>
+            <p class="topic__intro">Se préparer, puis minimiser l’impact lorsqu’un incident survient.</p>
+          </div>
+          <div class="topic__body">
+            <ul class="items">
+            <li class="item">
+              <span class="item__name">Se préparer</span>
+              <span class="item__desc">Plan de réponse et de notification, classification, conservation et suppression des données, préparation des fournisseurs</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Réagir</span>
+              <span class="item__desc">Coaching de l’équipe de réponse : communications, relations publiques, assurances, criminalistique numérique, juristes et autorités</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Notifier</span>
+              <span class="item__desc">Évaluation de l’obligation de notifier, rédaction et validation des avis, coordination avec les autorités et les parties prenantes</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Protéger juridiquement</span>
+              <span class="item__desc">Secret professionnel, conservation de la preuve, gestion des risques juridiques et stratégies d’atténuation</span>
+            </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Reassurance line: anything related to information technology. -->
+        <p class="section__note">Et tout autre enjeu lié aux technologies de l’information.</p>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         LAWS AND STANDARDS: a short, stable selection by region instead of
+         a long list of every statute. Hover over an acronym to read its full
+         name; click it to open the official source in a new tab (in French
+         when the source exists in French, otherwise in English).
+         ================================================================== -->
+    <section class="section section--tint">
+      <div class="container">
+        <h2 class="section__title">Lois et normes que nous maîtrisons</h2>
+
+        <div class="frameworks">
+
+          <div class="framework">
+            <h3 class="framework__title">Québec</h3>
+            <ul class="framework__list">
+              <li><a class="law" href="https://www.legisquebec.gouv.qc.ca/fr/document/lc/P-39.1" target="_blank" rel="noopener noreferrer"><abbr title="Loi sur la protection des renseignements personnels dans le secteur privé, modernisée par la Loi 25">Loi 25 (LPRPSP)</abbr><span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a></li>
+              <li><a class="law" href="https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-1.1" target="_blank" rel="noopener noreferrer"><abbr title="Loi concernant le cadre juridique des technologies de l’information">LCCJTI</abbr><span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a></li>
+              <li><a class="law" href="https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1" target="_blank" rel="noopener noreferrer">Loi sur l’accès aux documents des organismes publics<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a></li>
+              <li><a class="law" href="https://www.legisquebec.gouv.qc.ca/fr/document/lc/R-22.1" target="_blank" rel="noopener noreferrer">Loi sur les renseignements de santé et de services sociaux<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a></li>
+            </ul>
+          </div>
+
+
+          <div class="framework">
+            <h3 class="framework__title">Canada</h3>
+            <ul class="framework__list">
+              <li><a class="law" href="https://laws-lois.justice.gc.ca/fra/lois/P-8.6/" target="_blank" rel="noopener noreferrer"><abbr title="Loi sur la protection des renseignements personnels et les documents électroniques">LPRPDE</abbr><span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a></li>
+              <li><a class="law" href="https://laws-lois.justice.gc.ca/fra/lois/p-21/page-1.html" target="_blank" rel="noopener noreferrer">Loi sur la protection des renseignements personnels<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a></li>
+              <li><a class="law" href="https://crtc.gc.ca/fra/internet/anti/reg.htm" target="_blank" rel="noopener noreferrer"><abbr title="Loi canadienne anti-pourriel">LCAP</abbr><span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a></li>
+              <li>Lois provinciales (Ontario, Colombie-Britannique, Alberta et autres)</li>
+            </ul>
+          </div>
+
+
+          <div class="framework">
+            <h3 class="framework__title">États-Unis</h3>
+            <ul class="framework__list">
+              <li><a class="law" href="https://oag.ca.gov/privacy/ccpa" target="_blank" rel="noopener noreferrer" hreflang="en"><abbr title="California Consumer Privacy Act">CCPA</abbr><span class="sr-only"> (en anglais, s’ouvre dans un nouvel onglet)</span></a> et <a class="law" href="https://oag.ca.gov/privacy/ccpa" target="_blank" rel="noopener noreferrer" hreflang="en"><abbr title="California Privacy Rights Act">CPRA</abbr><span class="sr-only"> (en anglais, s’ouvre dans un nouvel onglet)</span></a> (Californie)</li>
+              <li><a class="law" href="https://www.hhs.gov/hipaa/for-professionals/privacy/laws-regulations/index.html" target="_blank" rel="noopener noreferrer" hreflang="en"><abbr title="Health Insurance Portability and Accountability Act">HIPAA</abbr><span class="sr-only"> (en anglais, s’ouvre dans un nouvel onglet)</span></a></li>
+              <li><a class="law" href="https://www.ftc.gov/business-guidance/resources/complying-coppa-frequently-asked-questions" target="_blank" rel="noopener noreferrer" hreflang="en"><abbr title="Children’s Online Privacy Protection Act">COPPA</abbr><span class="sr-only"> (en anglais, s’ouvre dans un nouvel onglet)</span></a></li>
+              <li><a class="law" href="https://www.ilga.gov/legislation/ilcs/ilcs3.asp?ActID=3004" target="_blank" rel="noopener noreferrer" hreflang="en"><abbr title="Biometric Information Privacy Act">BIPA</abbr><span class="sr-only"> (en anglais, s’ouvre dans un nouvel onglet)</span></a> (Illinois)</li>
+              <li>Les lois de nombreux autres États</li>
+            </ul>
+          </div>
+
+
+          <div class="framework">
+            <h3 class="framework__title">Europe</h3>
+            <ul class="framework__list">
+              <li><a class="law" href="https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=fr" target="_blank" rel="noopener noreferrer"><abbr title="Règlement général sur la protection des données">RGPD</abbr><span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a></li>
+              <li><a class="law" href="https://eur-lex.europa.eu/eli/reg/2022/2065/oj?locale=fr" target="_blank" rel="noopener noreferrer"><abbr title="Règlement sur les services numériques">RSN</abbr><span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a></li>
+              <li><a class="law" href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32002L0058" target="_blank" rel="noopener noreferrer"><abbr title="Directive « vie privée et communications électroniques »">ePrivacy</abbr><span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a></li>
+              <li>Lois nationales, dont celles de la France</li>
+            </ul>
+          </div>
+
+
+          <div class="framework">
+            <h3 class="framework__title">Intelligence artificielle</h3>
+            <ul class="framework__list">
+              <li><a class="law" href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32024R1689" target="_blank" rel="noopener noreferrer"><abbr title="Règlement (UE) 2024/1689 établissant des règles harmonisées sur l’intelligence artificielle">RIA</abbr><span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a> (Union européenne)</li>
+              <li><a class="law" href="https://www.legisquebec.gouv.qc.ca/fr/document/lc/P-39.1" target="_blank" rel="noopener noreferrer"><abbr title="Article 12.1 de la LPRPSP : décisions fondées exclusivement sur un traitement automatisé">Décisions automatisées</abbr><span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a> (Québec)</li>
+              <li>Canada : aucune loi fédérale propre à l’IA; les lois existantes s’appliquent</li>
+              <li>États-Unis : lois d’États, variables</li>
+              <li><a class="law" href="https://www.iso.org/standard/42001" target="_blank" rel="noopener noreferrer" hreflang="en"><abbr title="Systèmes de management de l’intelligence artificielle">ISO/IEC 42001</abbr><span class="sr-only"> (en anglais, s’ouvre dans un nouvel onglet)</span></a></li>
+              <li><a class="law" href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer" hreflang="en"><abbr title="Cadre de gestion des risques liés à l’IA du NIST">NIST AI RMF</abbr><span class="sr-only"> (en anglais, s’ouvre dans un nouvel onglet)</span></a></li>
+            </ul>
+          </div>
+
+
+          <div class="framework">
+            <h3 class="framework__title">Normes de sécurité</h3>
+            <ul class="framework__list">
+              <li><a class="law" href="https://www.iso.org/standard/27000" target="_blank" rel="noopener noreferrer" hreflang="en"><abbr title="Famille de normes sur les systèmes de management de la sécurité de l’information">ISO/IEC 27000</abbr><span class="sr-only"> (en anglais, s’ouvre dans un nouvel onglet)</span></a></li>
+              <li><a class="law" href="https://www.aicpa-cima.com/resources/download/soc-for-service-organizations-engagements-overview" target="_blank" rel="noopener noreferrer" hreflang="en"><abbr title="System and Organization Controls 2">SOC 2</abbr><span class="sr-only"> (en anglais, s’ouvre dans un nouvel onglet)</span></a></li>
+              <li><a class="law" href="https://www.nist.gov/cyberframework" target="_blank" rel="noopener noreferrer" hreflang="en"><abbr title="Cadre de cybersécurité du NIST">NIST CSF</abbr><span class="sr-only"> (en anglais, s’ouvre dans un nouvel onglet)</span></a> et NIST SP 800-53 et 800-171</li>
+              <li><a class="law" href="https://www.pcisecuritystandards.org/standards/" target="_blank" rel="noopener noreferrer" hreflang="en"><abbr title="Norme de sécurité des données de l’industrie des cartes de paiement">PCI DSS</abbr><span class="sr-only"> (en anglais, s’ouvre dans un nouvel onglet)</span></a></li>
+              <li><a class="law" href="https://hitrustalliance.net/" target="_blank" rel="noopener noreferrer" hreflang="en"><abbr title="HITRUST Common Security Framework">HITRUST</abbr><span class="sr-only"> (en anglais, s’ouvre dans un nouvel onglet)</span></a>, <a class="law" href="https://www.cisecurity.org/controls" target="_blank" rel="noopener noreferrer" hreflang="en"><abbr title="CIS Critical Security Controls">CIS</abbr><span class="sr-only"> (en anglais, s’ouvre dans un nouvel onglet)</span></a> et autres</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <p class="section__note">Et d’autres lois et normes, selon votre secteur.</p>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         CALL TO ACTION: contact page, or booking of a free consultation
+         (opens the Proton Calendar booking page in a new tab).
+         ================================================================== -->
+    <section class="cta">
+      <div class="container cta__inner">
+        <h2 class="cta__title">Parlons de votre entreprise.</h2>
+        <div class="cta__actions">
+          <a class="btn btn--light" href="contact.html">Nous joindre</a>
+          <a class="btn btn--outline-light" href="https://calendar.proton.me/bookings#ZGYRx6p7x-RiiNqteshAth21UMeFyalYL283FY5fsC0=" target="_blank" rel="noopener noreferrer">Planifier une consultation gratuite<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====================================================================
+       FOOTER: name, tagline, contact e-mail, languages, copyright
+       ==================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__inner">
+
+        <div>
+          <!-- Same logo as the header (text, red R). -->
+          <p class="site-footer__brand">e<span class="wordmark__r">R</span>isk</p>
+          <p class="site-footer__tagline">Droit des affaires et des technologies de l’information</p>
+        </div>
+
+        <!-- mailto: opens the visitor's e-mail program. -->
+        <p><a href="mailto:info@eRisk.ca">info@eRisk.ca</a></p>
+
+        <!-- Same language switcher as the header. -->
+        <nav aria-label="Choix de la langue (pied de page)">
+          <ul class="lang">
+            <li><a href="droit-des-ti.html" lang="fr" hreflang="fr" aria-current="true" aria-label="Français">FR</a></li>
+            <li><a href="../en/it-law.html" lang="en" hreflang="en" aria-label="English">EN</a></li>
+            <li><a href="../es/derecho-ti.html" lang="es" hreflang="es" aria-label="Español">ES</a></li>
+          </ul>
+        </nav>
+
+      </div>
+
+      <!-- Update the year by hand each January (the page has no scripts). -->
+      <p class="site-footer__legal">© 2026 eRisk. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

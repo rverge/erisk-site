@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  eRisk — French business law page (es/droit-des-affaires.html)
+  Style: ../assets/css/style.css (shared by all pages)
+
+  HOW TO READ THIS FILE
+  - Comments like this one explain what each block does. Browsers ignore them.
+  - Text that visitors read is in Spanish. Comments are in English.
+  - No scripts and no outside resources are used: the page is plain HTML and
+    one stylesheet from your own site. The only link to another website is
+    the booking page (opens in a new tab, see the buttons).
+  - The header and the footer are identical on every page of the site.
+  ============================================================================
+-->
+<!-- lang="es" tells browsers, screen readers and search engines the page language. -->
+<html lang="es">
+<head>
+  <!-- Character encoding: lets accents (é, è, à, ç) display correctly. -->
+  <meta charset="utf-8">
+
+  <!-- Makes the page scale properly on phones and tablets. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Title shown in the browser tab and in search results. -->
+  <title>Derecho empresarial | eRisk</title>
+
+  <!-- Short description shown by search engines under the title. -->
+  <meta name="description" content="Constitución, gobierno corporativo, transacciones, contratos, propiedad intelectual y cumplimiento: los servicios jurídicos para empresas emergentes, pymes y OSFL, en todo Canadá.">
+
+  <!--
+    SECURITY: Content-Security-Policy. It tells the browser exactly what this
+    page may load, and blocks everything else (injected scripts, tracking
+    pixels, hidden frames).
+      default-src 'none'  : block everything by default
+      style-src 'self'    : stylesheets only from this same website
+      img-src 'self' data:: images only from this website (or embedded data)
+      font-src 'self'     : fonts only from this website
+      script-src 'none'   : no JavaScript at all runs on this page
+      base-uri 'self'     : stops attackers from changing how links resolve
+      form-action 'none'  : this page has no forms (pages with forms will
+                            use 'self' so they can submit to this website)
+    Links to other websites (the booking page) are not affected by this policy.
+    Note: the "frame-ancestors" rule (blocks other sites from embedding this
+    page) cannot be set in a meta tag. It will be set at the server level.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; script-src 'none'; base-uri 'self'; form-action 'none'">
+
+  <!-- Privacy: when a visitor clicks a link to another site, only the site
+       name (not the full page address) is shared with it. -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- Color of the browser toolbar on some phones: the brand red. -->
+  <meta name="theme-color" content="#7B001C">
+
+  <!-- The shared stylesheet. The path ../ means "go up one folder". -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+
+  <!-- Search engines: the canonical address of this page and its
+       translations (fr, en, es). x-default is the language-choice landing page. -->
+  <link rel="canonical" href="https://www.e-risk.ca/es/derecho-empresarial.html">
+  <link rel="alternate" hreflang="fr" href="https://www.e-risk.ca/fr/droit-des-affaires.html">
+  <link rel="alternate" hreflang="en" href="https://www.e-risk.ca/en/business-law.html">
+  <link rel="alternate" hreflang="es" href="https://www.e-risk.ca/es/derecho-empresarial.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.e-risk.ca/">
+</head>
+<body>
+
+  <!-- Accessibility: keyboard users can jump straight past the menu. -->
+  <a class="skip-link" href="#contenu">Ir al contenido principal</a>
+
+  <!-- ====================================================================
+       HEADER: logo, main menu and language switcher
+       ==================================================================== -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+
+      <!-- LOGO, linking to the home page. It is text: "eRisk" with the R in
+           red (the span). aria-label gives screen readers a clean name. -->
+      <a class="wordmark" href="index.html" aria-label="eRisk, inicio">e<span class="wordmark__r">R</span>isk</a>
+
+      <!-- PHONE MENU (hidden on wide screens). A <details> element is a
+           built-in browser "Menu" button that opens and closes a panel,
+           with no JavaScript. It opens a full-width panel containing the
+           five pages in large text and the language choice at the bottom. -->
+      <details class="mnav">
+        <summary class="mnav__button">
+          <svg class="mnav__icon mnav__icon--bars" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="mnav__icon mnav__icon--cross" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          <span class="mnav__label mnav__label--bars">Menú</span>
+          <span class="mnav__label mnav__label--cross">Cerrar</span>
+        </summary>
+        <div class="mnav__panel">
+          <nav aria-label="Navegación principal">
+            <ul class="mnav__list">
+              <li><a href="derecho-empresarial.html" aria-current="page">Derecho empresarial</a></li>
+              <li><a href="derecho-ti.html">Derecho de TI</a></li>
+              <li><a href="asesoria-juridica-compartida.html">Asesoría jurídica compartida</a></li>
+              <li><a href="honorarios.html">Honorarios</a></li>
+              <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+          </nav>
+          <div class="mnav__lang">
+            <nav aria-label="Elección del idioma">
+          <ul class="lang">
+            <li><a href="../fr/droit-des-affaires.html" lang="fr" hreflang="fr" aria-label="Français">FR</a></li>
+            <li><a href="../en/business-law.html" lang="en" hreflang="en" aria-label="English">EN</a></li>
+            <li><a href="derecho-empresarial.html" lang="es" hreflang="es" aria-current="true" aria-label="Español">ES</a></li>
+          </ul>
+        </nav>
+          </div>
+        </div>
+      </details>
+
+      <div class="site-header__nav">
+
+        <!-- Main menu. aria-current="page" marks the page being viewed:
+             it is underlined in red and announced by screen readers. -->
+        <nav aria-label="Navegación principal">
+          <ul class="menu">
+            <li><a href="derecho-empresarial.html" aria-current="page">Derecho empresarial</a></li>
+            <li><a href="derecho-ti.html">Derecho de TI</a></li>
+            <li><a href="asesoria-juridica-compartida.html">Asesoría jurídica compartida</a></li>
+            <li><a href="honorarios.html">Honorarios</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </nav>
+
+        <!-- Language switcher. aria-current marks the language displayed. -->
+        <nav aria-label="Elección del idioma">
+          <ul class="lang">
+            <li><a href="../fr/droit-des-affaires.html" lang="fr" hreflang="fr" aria-label="Français">FR</a></li>
+            <li><a href="../en/business-law.html" lang="en" hreflang="en" aria-label="English">EN</a></li>
+            <li><a href="derecho-empresarial.html" lang="es" hreflang="es" aria-current="true" aria-label="Español">ES</a></li>
+          </ul>
+        </nav>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- id="contenu" is the target of the "skip to content" link above. -->
+  <main id="contenu">
+
+    <!-- ==================================================================
+         TITLE BLOCK: headline and one short sentence
+         ================================================================== -->
+    <section class="page-hero">
+      <div class="container">
+        <h1 class="page-hero__title">Bases jurídicas sólidas para construir y hacer crecer su empresa.</h1>
+        <p class="page-hero__lede">Para empresas emergentes, pymes, trabajadores independientes y organizaciones sin fines de lucro (OSFL), en cada etapa de su trayectoria.</p>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SERVICES, in four groups. Each group is one row: drawing and title
+         on the left, services on the right. The longer groups fold the less
+         common services under "Voir tous les services".
+         ================================================================== -->
+    <section class="section">
+      <div class="container">
+
+        <!-- Group 1: setting up and governing the company -->
+        <div class="topic">
+          <div>
+            <svg class="illus" viewBox="0 0 240 160" aria-hidden="true" focusable="false">
+              <!-- soft background disc -->
+              <circle class="ill-t" cx="120" cy="82" r="66"/>
+              <!-- ground line -->
+              <path class="ill-s" d="M32 132h176"/>
+              <!-- tall building with windows and a door -->
+              <rect class="ill-b" x="84" y="50" width="48" height="82"/>
+              <rect class="ill-w" x="92" y="60" width="10" height="10"/>
+              <rect class="ill-w" x="114" y="60" width="10" height="10"/>
+              <rect class="ill-w" x="92" y="80" width="10" height="10"/>
+              <rect class="ill-w" x="114" y="80" width="10" height="10"/>
+              <rect class="ill-w" x="92" y="100" width="10" height="10"/>
+              <rect class="ill-t" x="106" y="112" width="14" height="20"/>
+              <!-- flag on the roof -->
+              <path class="ill-s" d="M108 50V30"/>
+              <path class="ill-k" d="M108 30h22l-6 7 6 7h-22z"/>
+              <!-- smaller building -->
+              <rect class="ill-w ill-s" x="136" y="84" width="40" height="48"/>
+              <rect class="ill-m" x="144" y="94" width="9" height="9"/>
+              <rect class="ill-m" x="159" y="94" width="9" height="9"/>
+              <rect class="ill-m" x="144" y="110" width="9" height="9"/>
+              <rect class="ill-m" x="159" y="110" width="9" height="9"/>
+              <!-- young plant: the company that grows -->
+              <path class="ill-s" d="M62 132v-26"/>
+              <path class="ill-b" d="M62 114c-14 0-20-10-20-20 12 0 20 8 20 20z"/>
+              <path class="ill-m" d="M62 106c12 0 18-8 18-18-12 0-18 8-18 18z"/>
+            </svg>
+            <h2 class="topic__title">Crear y gobernar</h2>
+          </div>
+          <div class="topic__body">
+            <ul class="items">
+            <li class="item">
+              <span class="item__name">Constitución de empresas</span>
+              <span class="item__desc">Sociedades canadienses y quebequenses, sociedades colectivas, sociedades de gestión y OSFL</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Sociedades de profesionales regulados</span>
+              <span class="item__desc">Abogados, notarios, médicos, contadores y otros, con los trámites de los colegios profesionales</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Registros ante los gobiernos y cuentas fiscales</span>
+              <span class="item__desc">Inscripción, números de empresa y cuentas de impuestos y retenciones</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Acuerdo unánime de accionistas</span>
+              <span class="item__desc">Los derechos y obligaciones de cada uno, antes de que surja un desacuerdo</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Gobierno corporativo</span>
+              <span class="item__desc">Consejo de administración, estatutos y decisiones estratégicas</span>
+            </li>
+            </ul>
+          <!-- Unfolds on click or Enter/Space: built-in browser feature, no script. -->
+          <details class="more">
+            <summary class="more__summary">Ver todos los servicios</summary>
+            <ul class="items more__items">
+            <li class="item">
+              <span class="item__name">Libro de actas, actas y resoluciones</span>
+              <span class="item__desc">Registros al día, listos para una auditoría</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Registro de empresas</span>
+              <span class="item__desc">Declaraciones anuales y actualizaciones exigidas</span>
+            </li>
+            </ul>
+          </details>
+          </div>
+        </div>
+
+
+        <!-- Group 2: buying, selling and deals -->
+        <div class="topic">
+          <div>
+            <svg class="illus" viewBox="0 0 240 160" aria-hidden="true" focusable="false">
+              <!-- soft background disc -->
+              <circle class="ill-t" cx="120" cy="82" r="66"/>
+              <!-- left company card -->
+              <rect class="ill-w ill-s" x="28" y="52" width="60" height="56" rx="8"/>
+              <path class="ill-sm" d="M40 70h36M40 82h26M40 94h32"/>
+              <!-- right company card -->
+              <rect class="ill-b" x="152" y="52" width="60" height="56" rx="8"/>
+              <path class="ill-sw" d="M164 70h36M164 82h26M164 94h32"/>
+              <!-- connectors and agreement badge in the middle -->
+              <path class="ill-s" d="M88 80h12M140 80h12"/>
+              <circle class="ill-w ill-s" cx="120" cy="80" r="20"/>
+              <path class="ill-sb" d="M110 80l7 7 13-14"/>
+              <!-- exchange arrows above and below -->
+              <path class="ill-s" d="M64 42q56-26 112 0"/>
+              <path class="ill-s" d="M168 35l8 7-10 4"/>
+              <path class="ill-sb" d="M176 122q-56 26-112 0"/>
+              <path class="ill-sb" d="M72 115l-8 7 10 4"/>
+            </svg>
+            <h2 class="topic__title">Transacciones</h2>
+          </div>
+          <div class="topic__body">
+            <ul class="items">
+            <li class="item">
+              <span class="item__name">Venta de empresa o de acciones</span>
+              <span class="item__desc">Estructurar y negociar la venta, desde la primera oferta hasta el cierre</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Cartas de intención</span>
+              <span class="item__desc">Fijar las líneas generales del acuerdo antes de comprometerse</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Debida diligencia</span>
+              <span class="item__desc">Detectar los riesgos jurídicos antes de cerrar</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Acompañamiento en transacciones</span>
+              <span class="item__desc">Apoyo jurídico durante toda la negociación</span>
+            </li>
+            </ul>
+          </div>
+        </div>
+
+
+        <!-- Group 3: contracts and policies -->
+        <div class="topic">
+          <div>
+            <svg class="illus" viewBox="0 0 240 160" aria-hidden="true" focusable="false">
+              <!-- soft background disc -->
+              <circle class="ill-t" cx="120" cy="82" r="66"/>
+              <!-- the contract sheet -->
+              <rect class="ill-w ill-s" x="64" y="24" width="94" height="112" rx="6"/>
+              <rect class="ill-b" x="76" y="36" width="44" height="9" rx="2"/>
+              <path class="ill-sm" d="M76 58h70M76 70h70M76 82h48"/>
+              <!-- signature line -->
+              <path class="ill-sb" d="M78 112c8-16 14 6 22-6s10 8 18-2 8 6 16-2"/>
+              <!-- seal with ribbon -->
+              <path class="ill-b" d="M136 130l-5 16 11-5 11 5-5-16z"/>
+              <circle class="ill-b" cx="142" cy="122" r="13"/>
+              <circle class="ill-sw" cx="142" cy="122" r="6"/>
+              <!-- pen -->
+              <path class="ill-k" d="M184 52l16 16-46 46-22 6 6-22z"/>
+              <path class="ill-b" d="M176 60l16 16-8 8-16-16z"/>
+            </svg>
+            <h2 class="topic__title">Contratos</h2>
+          </div>
+          <div class="topic__body">
+            <ul class="items">
+            <li class="item">
+              <span class="item__name">Contratos con clientes</span>
+              <span class="item__desc">Condiciones claras que protegen sus ingresos</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Contratos con proveedores y subcontratistas</span>
+              <span class="item__desc">Definir responsabilidades y limitar sus riesgos</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Contratos de trabajo</span>
+              <span class="item__desc">Condiciones de contratación claras y conformes</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Contratos de consultores y trabajadores independientes</span>
+              <span class="item__desc">Encuadrar la relación y evitar clasificaciones erróneas</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Acuerdos de confidencialidad</span>
+              <span class="item__desc">Proteger su información sensible durante las conversaciones</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Políticas internas y externas</span>
+              <span class="item__desc">Reglas claras para sus equipos y sus clientes</span>
+            </li>
+            </ul>
+          <!-- Unfolds on click or Enter/Space: built-in browser feature, no script. -->
+          <details class="more">
+            <summary class="more__summary">Ver todos los servicios</summary>
+            <ul class="items more__items">
+            <li class="item">
+              <span class="item__name">Arrendamiento comercial</span>
+              <span class="item__desc">Negociar y asegurar sus locales</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Contratos de venta, alquiler y distribución</span>
+              <span class="item__desc">Encuadrar sus productos y sus socios</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Contratos de licencia y de formación</span>
+              <span class="item__desc">Regular el uso de sus contenidos, herramientas y programas</span>
+            </li>
+            </ul>
+          </details>
+          </div>
+        </div>
+
+
+        <!-- Group 4: protection and compliance -->
+        <div class="topic">
+          <div>
+            <svg class="illus" viewBox="0 0 240 160" aria-hidden="true" focusable="false">
+              <!-- soft background disc -->
+              <circle class="ill-t" cx="120" cy="82" r="66"/>
+              <!-- document behind -->
+              <rect class="ill-w ill-s" x="44" y="40" width="62" height="86" rx="5"/>
+              <path class="ill-sm" d="M56 60h38M56 74h38M56 88h24"/>
+              <!-- shield with a check mark -->
+              <path class="ill-b" d="M148 26l42 15v36c0 28-18 48-42 58-24-10-42-30-42-58V41z"/>
+              <path class="ill-sw" d="M128 80l14 14 28-32"/>
+            </svg>
+            <h2 class="topic__title">Proteger y cumplir</h2>
+          </div>
+          <div class="topic__body">
+            <ul class="items">
+            <li class="item">
+              <span class="item__name">Propiedad intelectual</span>
+              <span class="item__desc">Patentes, marcas, derechos de autor</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Nombres de dominio</span>
+              <span class="item__desc">Registro, protección y resolución de disputas (UDRP)</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Cumplimiento legal y regulatorio</span>
+              <span class="item__desc">Conocer las reglas que se aplican a su empresa y respetarlas</span>
+            </li>
+            <li class="item">
+              <span class="item__name">Gestión de riesgos empresariales</span>
+              <span class="item__desc">Identificar, evaluar y reducir los riesgos jurídicos</span>
+            </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Reassurance line: other usual legal needs are covered too. -->
+        <p class="section__note">Y las demás necesidades jurídicas habituales de una empresa.</p>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         BILLING: points to the Honoraires page
+         ================================================================== -->
+    <section class="section section--tint">
+      <div class="container">
+        <h2 class="section__title">Honorarios adaptados a sus necesidades.</h2>
+        <p class="split__text">Precio fijo, tarifa por hora, bolsa de horas o paquete mensual: elegimos la fórmula con usted.</p>
+        <div class="split__action">
+          <a class="btn btn--primary" href="honorarios.html">Ver los honorarios</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         CALL TO ACTION: contact page, or booking of a free consultation
+         (opens the Proton Calendar booking page in a new tab).
+         ================================================================== -->
+    <section class="cta">
+      <div class="container cta__inner">
+        <h2 class="cta__title">Hablemos de su empresa.</h2>
+        <div class="cta__actions">
+          <a class="btn btn--light" href="contacto.html">Contáctenos</a>
+          <a class="btn btn--outline-light" href="https://calendar.proton.me/bookings#ZGYRx6p7x-RiiNqteshAth21UMeFyalYL283FY5fsC0=" target="_blank" rel="noopener noreferrer">Reservar una consulta gratuita<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====================================================================
+       FOOTER: name, tagline, contact e-mail, languages, copyright
+       ==================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__inner">
+
+        <div>
+          <!-- Same logo as the header (text, red R). -->
+          <p class="site-footer__brand">e<span class="wordmark__r">R</span>isk</p>
+          <p class="site-footer__tagline">Derecho empresarial y de las tecnologías de la información</p>
+        </div>
+
+        <!-- mailto: opens the visitor's e-mail program. -->
+        <p><a href="mailto:info@eRisk.ca">info@eRisk.ca</a></p>
+
+        <!-- Same language switcher as the header. -->
+        <nav aria-label="Elección del idioma (pie de página)">
+          <ul class="lang">
+            <li><a href="../fr/droit-des-affaires.html" lang="fr" hreflang="fr" aria-label="Français">FR</a></li>
+            <li><a href="../en/business-law.html" lang="en" hreflang="en" aria-label="English">EN</a></li>
+            <li><a href="derecho-empresarial.html" lang="es" hreflang="es" aria-current="true" aria-label="Español">ES</a></li>
+          </ul>
+        </nav>
+
+      </div>
+
+      <!-- Update the year by hand each January (the page has no scripts). -->
+      <p class="site-footer__legal">© 2026 eRisk. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

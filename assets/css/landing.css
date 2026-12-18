@@ -1,0 +1,353 @@
+/* ==========================================================================
+   eRisk — landing page stylesheet
+   File: assets/css/landing.css
+   Used by: index.html at the root of the site (the page visitors see first).
+   The rest of the site (fr/, en/, es/) uses assets/css/style.css instead.
+
+   HOW THIS PAGE WORKS
+   1. The letters of the logo fall into place one by one.
+   2. The logo block glides to the middle of the screen.
+   3. The three taglines slide in, word by word.
+   4. Three language buttons fade in. The visitor picks one and enters the
+      site in that language.
+
+   SECURITY NOTE
+   This file loads nothing from other websites (no fonts, images or code).
+   The page's Content-Security-Policy only accepts styles from this site.
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. DESIGN TOKENS
+   A value defined here as --name is used below as var(--name).
+   ========================================================================== */
+:root {
+  --brand-red: #7B001C;                         /* the red of the "R", and of buttons */
+  --brand-red-dark: #5a0015;                    /* hover color of filled buttons */
+  --brand-red-tint: #f6e4e8;                    /* hover color of outlined buttons */
+  --ink: #222222;                               /* text color of the taglines */
+  --font: Arial, Helvetica, sans-serif;         /* the logo font */
+}
+
+
+/* ==========================================================================
+   2. BASE
+   ========================================================================== */
+
+/* Make width/height include padding and borders. */
+* {
+  box-sizing: border-box;
+}
+
+/* The page fills the whole screen. */
+html,
+body {
+  height: 100%;
+}
+
+/* No scrolling: the animation starts with letters far above the screen, and
+   hiding overflow keeps them from creating a scrollbar. */
+body {
+  margin: 0;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;       /* "dynamic" height: correct on phones whose address bar shrinks */
+  overflow: hidden;
+  background: white;
+  font-family: var(--font);
+}
+
+/* Visible ring around the element that has keyboard focus (Tab key). */
+:focus-visible {
+  outline: 3px solid var(--brand-red);
+  outline-offset: 3px;
+}
+
+
+/* ==========================================================================
+   3. BRAND BLOCK (logo + taglines + buttons, moved together)
+   ========================================================================== */
+
+/* Starts near the top, then moves to the exact center after 2 seconds. */
+.brand {
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  padding: 0 16px;
+
+  animation: moveToCenter 2s ease-out 2s forwards;
+}
+
+
+/* ==========================================================================
+   4. LOGO
+   The logo is plain text: five letters, Arial regular, with a soft shadow.
+   Only the "R" is red.
+   ========================================================================== */
+
+/* The <h1> that holds the letters. Defaults are reset so it looks like
+   the original design, not like a browser heading. */
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 0;
+  font-size: clamp(60px, 16vw, 190px);   /* scales with screen width, within limits */
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Each letter starts invisible and falls from above the screen. */
+.letter {
+  opacity: 0;
+  animation: fallDown 1s forwards;
+
+  /* Layered shadows give the letters a slight raised look. */
+  text-shadow:
+    1px 1px 0 rgba(0, 0, 0, 0.15),
+    2px 2px 0 rgba(0, 0, 0, 0.12),
+    3px 3px 0 rgba(0, 0, 0, 0.09),
+    4px 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Letter colors. .red is also used for the red initials in the taglines. */
+.black { color: black; }
+.red   { color: var(--brand-red); }
+
+/* Each letter starts 0.2 seconds after the previous one. */
+.letter:nth-child(1) { animation-delay: 0.2s; }
+.letter:nth-child(2) { animation-delay: 0.4s; }
+.letter:nth-child(3) { animation-delay: 0.6s; }
+.letter:nth-child(4) { animation-delay: 0.8s; }
+.letter:nth-child(5) { animation-delay: 1.0s; }
+
+
+/* ==========================================================================
+   5. TAGLINES (French, English, Spanish, then the e-mail address)
+   ========================================================================== */
+
+.taglines {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(4px, 1vw, 10px);
+  margin-top: clamp(10px, 2.5vw, 28px);
+}
+
+.tagline {
+  display: block;
+  max-width: min(92vw, 1100px);
+  margin: 0;
+
+  font-size: clamp(12px, 2.3vw, 28px);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--ink);
+}
+
+/* Each line is split into two natural halves. When a line is too long for
+   the screen, it breaks between the halves, never in the middle of a phrase. */
+.tagline .half {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* Each word slides in from the left. The delay of each word is set by
+   assets/js/landing.js so the words arrive one after another. */
+.tagline .word {
+  display: inline-block;
+  opacity: 0;
+  animation: slideInLeft 1s cubic-bezier(.2, .8, .2, 1) forwards;
+
+  text-shadow:
+    1px 1px 0 rgba(0, 0, 0, 0.10),
+    2px 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* E-mail line: a little more space above, and a red underline on hover. */
+.tagline.email {
+  margin-top: clamp(6px, 1.5vw, 18px);
+  letter-spacing: 0.02em;
+}
+.tagline.email a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.tagline.email a:hover,
+.tagline.email a:focus-visible {
+  text-decoration: underline;
+  text-decoration-color: var(--brand-red);
+}
+
+
+/* ==========================================================================
+   6. LANGUAGE CHOICE (three buttons)
+   ========================================================================== */
+
+/* The group fades in after the taglines have arrived (7 seconds).
+   If you change the timing of the taglines in landing.js, adjust the 7s
+   below so the buttons still appear last. */
+.choose {
+  margin-top: clamp(18px, 3.5vw, 40px);
+  opacity: 0;
+  animation: fadeIn 0.8s ease-out 7s forwards;
+}
+
+/* Buttons side by side; they wrap onto two rows on very narrow screens. */
+.choose__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Outlined button (default). min-height keeps the tap target 44px tall,
+   the accessibility recommendation for touch screens. */
+.choose__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 1.5rem;
+
+  border: 2px solid var(--brand-red);
+  border-radius: 6px;
+  background: white;
+  color: var(--brand-red);
+
+  font-size: clamp(15px, 2vw, 20px);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+.choose__link:hover {
+  background: var(--brand-red-tint);
+}
+
+/* The language that matches the visitor's browser is filled in red.
+   landing.js adds this class. It only highlights: it never redirects. */
+.choose__link.is-suggested {
+  background: var(--brand-red);
+  color: white;
+}
+.choose__link.is-suggested:hover {
+  background: var(--brand-red-dark);
+}
+
+
+/* ==========================================================================
+   7. ANIMATIONS
+   "@keyframes" describe the start and end of each movement.
+   ========================================================================== */
+
+/* Logo letters: fall from above, flipping upright. */
+@keyframes fallDown {
+  from {
+    opacity: 0;
+    transform: translateY(-120vh) rotateX(90deg) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg) scale(1);
+  }
+}
+
+/* Tagline words: slide in from the left, turning to face the reader. */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-120vw) rotateY(90deg) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) rotateY(0deg) scale(1);
+  }
+}
+
+/* Whole block: glide from the top to the exact center of the screen. */
+@keyframes moveToCenter {
+  to {
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* Language buttons: simple fade-in. */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+
+/* ==========================================================================
+   8. SMALL AND SHORT SCREENS
+   ========================================================================== */
+
+/* Phones in portrait (480px wide or less): slightly different type sizes. */
+@media (max-width: 480px) {
+  .logo {
+    font-size: clamp(48px, 18vw, 90px);
+  }
+  .tagline {
+    font-size: clamp(12px, 4vw, 17px);
+    letter-spacing: 0;
+    line-height: 1.3;
+  }
+}
+
+/* Short screens, such as phones held sideways (450px tall or less):
+   everything shrinks so it still fits without scrolling. */
+@media (max-height: 450px) {
+  .logo {
+    font-size: clamp(36px, 18vh, 100px);
+  }
+  .taglines {
+    margin-top: 6px;
+    gap: 2px;
+  }
+  .tagline {
+    font-size: clamp(11px, 4.2vh, 18px);
+  }
+  .choose {
+    margin-top: 10px;
+  }
+  .choose__link {
+    font-size: 14px;
+  }
+}
+
+
+/* ==========================================================================
+   9. REDUCED MOTION
+   Visitors who asked their device to limit animation see the finished page
+   at once: no falling letters, no sliding words, no fading.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .brand {
+    animation: none;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .letter,
+  .tagline .word,
+  .choose {
+    animation: none;
+    opacity: 1;
+  }
+  .choose__link {
+    transition: none;
+  }
+}
