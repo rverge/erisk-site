@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  eRisk — French terms of use (es/conditions-utilisation.html)
+  Style: ../assets/css/style.css (shared by all pages)
+
+  HOW TO READ THIS FILE
+  - Comments like this one explain what each block does. Browsers ignore them.
+  - Text that visitors read is in Spanish. Comments are in English.
+  - No scripts and no outside resources are used: the page is plain HTML and
+    one stylesheet from your own site. The only link to another website is
+    the booking page (opens in a new tab, see the buttons).
+  - The header and the footer are identical on every page of the site.
+  ============================================================================
+-->
+<!-- lang="es" tells browsers, screen readers and search engines the page language. -->
+<html lang="es">
+<head>
+  <!-- Character encoding: lets accents (é, è, à, ç) display correctly. -->
+  <meta charset="utf-8">
+
+  <!-- Makes the page scale properly on phones and tablets. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Title shown in the browser tab and in search results. -->
+  <title>Condiciones de uso | eRisk</title>
+
+  <!-- Short description shown by search engines under the title. -->
+  <meta name="description" content="Condiciones de uso del sitio web de eRisk: información general, ausencia de relación abogado-cliente, propiedad intelectual, responsabilidad y derecho aplicable.">
+
+  <!--
+    SECURITY: Content-Security-Policy. It tells the browser exactly what this
+    page may load, and blocks everything else (injected scripts, tracking
+    pixels, hidden frames).
+      default-src 'none'  : block everything by default
+      style-src 'self'    : stylesheets only from this same website
+      img-src 'self' data:: images only from this website (or embedded data)
+      font-src 'self'     : fonts only from this website
+      script-src 'none'   : no JavaScript at all runs on this page
+      base-uri 'self'     : stops attackers from changing how links resolve
+      form-action 'none'  : this page has no forms (pages with forms will
+                            use 'self' so they can submit to this website)
+    Links to other websites (the booking page) are not affected by this policy.
+    Note: the "frame-ancestors" rule (blocks other sites from embedding this
+    page) cannot be set in a meta tag. It will be set at the server level.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; script-src 'none'; base-uri 'self'; form-action 'none'">
+
+  <!-- Privacy: when a visitor clicks a link to another site, only the site
+       name (not the full page address) is shared with it. -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- Color of the browser toolbar on some phones: the brand red. -->
+  <meta name="theme-color" content="#7B001C">
+
+  <!-- The shared stylesheet. The path ../ means "go up one folder". -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+
+  <!-- Search engines: the canonical address of this page and its
+       translations (fr, en, es). x-default is the language-choice landing page. -->
+  <link rel="canonical" href="https://www.e-risk.ca/es/condiciones-de-uso.html">
+  <link rel="alternate" hreflang="fr" href="https://www.e-risk.ca/fr/conditions-utilisation.html">
+  <link rel="alternate" hreflang="en" href="https://www.e-risk.ca/en/terms-of-use.html">
+  <link rel="alternate" hreflang="es" href="https://www.e-risk.ca/es/condiciones-de-uso.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.e-risk.ca/">
+</head>
+<body>
+
+  <!-- Accessibility: keyboard users can jump straight past the menu. -->
+  <a class="skip-link" href="#contenu">Ir al contenido principal</a>
+
+  <!-- ====================================================================
+       HEADER: logo, main menu and language switcher
+       ==================================================================== -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+
+      <!-- LOGO, linking to the home page. It is text: "eRisk" with the R in
+           red (the span). aria-label gives screen readers a clean name. -->
+      <a class="wordmark" href="index.html" aria-label="eRisk, inicio">e<span class="wordmark__r">R</span>isk</a>
+
+      <!-- PHONE MENU (hidden on wide screens). A <details> element is a
+           built-in browser "Menu" button that opens and closes a panel,
+           with no JavaScript. It opens a full-width panel containing the
+           five pages in large text and the language choice at the bottom. -->
+      <details class="mnav">
+        <summary class="mnav__button">
+          <svg class="mnav__icon mnav__icon--bars" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="mnav__icon mnav__icon--cross" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          <span class="mnav__label mnav__label--bars">Menú</span>
+          <span class="mnav__label mnav__label--cross">Cerrar</span>
+        </summary>
+        <div class="mnav__panel">
+          <nav aria-label="Navegación principal">
+            <ul class="mnav__list">
+              <li><a href="derecho-empresarial.html">Derecho empresarial</a></li>
+              <li><a href="derecho-ti.html">Derecho de TI</a></li>
+              <li><a href="asesoria-juridica-compartida.html">Asesoría jurídica compartida</a></li>
+              <li><a href="honorarios.html">Honorarios</a></li>
+              <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+          </nav>
+          <div class="mnav__lang">
+            <nav aria-label="Elección del idioma">
+          <ul class="lang">
+            <li><a href="../fr/conditions-utilisation.html" lang="fr" hreflang="fr" aria-label="Français">FR</a></li>
+            <li><a href="../en/terms-of-use.html" lang="en" hreflang="en" aria-label="English">EN</a></li>
+            <li><a href="condiciones-de-uso.html" lang="es" hreflang="es" aria-current="true" aria-label="Español">ES</a></li>
+          </ul>
+        </nav>
+          </div>
+        </div>
+      </details>
+
+      <div class="site-header__nav">
+
+        <!-- Main menu. aria-current="page" marks the page being viewed:
+             it is underlined in red and announced by screen readers. -->
+        <nav aria-label="Navegación principal">
+          <ul class="menu">
+            <li><a href="derecho-empresarial.html">Derecho empresarial</a></li>
+            <li><a href="derecho-ti.html">Derecho de TI</a></li>
+            <li><a href="asesoria-juridica-compartida.html">Asesoría jurídica compartida</a></li>
+            <li><a href="honorarios.html">Honorarios</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </nav>
+
+        <!-- Language switcher. aria-current marks the language displayed. -->
+        <nav aria-label="Elección del idioma">
+          <ul class="lang">
+            <li><a href="../fr/conditions-utilisation.html" lang="fr" hreflang="fr" aria-label="Français">FR</a></li>
+            <li><a href="../en/terms-of-use.html" lang="en" hreflang="en" aria-label="English">EN</a></li>
+            <li><a href="condiciones-de-uso.html" lang="es" hreflang="es" aria-current="true" aria-label="Español">ES</a></li>
+          </ul>
+        </nav>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- id="contenu" is the target of the "skip to content" link above. -->
+  <main id="contenu">
+
+    <!-- ==================================================================
+         TITLE BLOCK, then the text in one narrow column (easy to read).
+         ================================================================== -->
+    <section class="page-hero">
+      <div class="container">
+        <h1 class="page-hero__title">Condiciones de uso.</h1>
+        <p class="page-hero__lede">Al usar este sitio, usted acepta las condiciones que figuran a continuación. Son breves y están redactadas con sencillez.</p>
+        <p class="prose__date">Última actualización: 19 de diciembre de 2026.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="prose">
+        <h2 class="prose__title">Información general</h2>
+        <p>El contenido de este sitio es información general. No constituye asesoramiento jurídico ni sustituye una consulta adaptada a su situación. Las leyes cambian: la información es exacta a la fecha de la última actualización.</p>
+        <h2 class="prose__title">Ninguna relación abogado-cliente</h2>
+        <p>Visitar este sitio o escribirnos no crea una relación abogado-cliente. Esta nace solo cuando confirmamos un encargo por escrito.</p>
+        <h2 class="prose__title">Propiedad intelectual</h2>
+        <p>Los textos, ilustraciones, esquemas y el logotipo de eRisk pertenecen a eRisk Légal. Usted puede consultarlos y citarlos brevemente indicando la fuente. Cualquier otra reproducción requiere nuestra autorización por escrito. Los nombres de las leyes y normas citadas pertenecen a sus titulares.</p>
+        <h2 class="prose__title">Enlaces externos</h2>
+        <p>El sitio remite a fuentes oficiales y a nuestra herramienta de reservas. No controlamos esos sitios y no somos responsables de ellos.</p>
+        <h2 class="prose__title">Uso del sitio</h2>
+        <p>Usted no debe intentar perturbar el sitio, eludir su seguridad ni utilizarlo con fines ilícitos.</p>
+        <h2 class="prose__title">Responsabilidad</h2>
+        <p>En la medida permitida por la ley, eRisk Légal no es responsable de los daños derivados del uso del sitio o de la confianza depositada en su contenido. Este límite no se aplica a lo que la ley no permite excluir, en particular la culpa grave o intencional.</p>
+        <h2 class="prose__title">Derecho aplicable</h2>
+        <p>Estas condiciones se rigen por las leyes de Quebec y las leyes federales de Canadá que le sean aplicables. Los tribunales del distrito judicial de Montreal son competentes, sin perjuicio de los derechos a los que no se puede renunciar.</p>
+        <h2 class="prose__title">Idiomas</h2>
+        <p>El sitio se ofrece en francés, inglés y español. En caso de discrepancia, prevalece la versión francesa.</p>
+        <h2 class="prose__title">Modificaciones y contacto</h2>
+        <p>Podemos modificar estas condiciones. Para cualquier pregunta, escríbanos a <a href="mailto:info@eRisk.ca">info@eRisk.ca</a>.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====================================================================
+       FOOTER: name, tagline, contact e-mail, languages, copyright
+       ==================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__inner">
+
+        <div>
+          <!-- Same logo as the header (text, red R). -->
+          <p class="site-footer__brand">e<span class="wordmark__r">R</span>isk</p>
+          <p class="site-footer__tagline">Derecho empresarial y de las tecnologías de la información</p>
+        </div>
+
+        <!-- mailto: opens the visitor's e-mail program. -->
+        <p><a href="mailto:info@eRisk.ca">info@eRisk.ca</a></p>
+
+        <!-- Same language switcher as the header. -->
+        <nav aria-label="Elección del idioma (pie de página)">
+          <ul class="lang">
+            <li><a href="../fr/conditions-utilisation.html" lang="fr" hreflang="fr" aria-label="Français">FR</a></li>
+            <li><a href="../en/terms-of-use.html" lang="en" hreflang="en" aria-label="English">EN</a></li>
+            <li><a href="condiciones-de-uso.html" lang="es" hreflang="es" aria-current="true" aria-label="Español">ES</a></li>
+          </ul>
+        </nav>
+
+      </div>
+
+      <!-- Links to the two legal pages, then the copyright line.
+           Update the year by hand each January (the page has no scripts). -->
+      <div class="site-footer__legal">
+        <nav aria-label="Información legal">
+          <ul class="legal-links">
+            <li><a href="condiciones-de-uso.html">Condiciones de uso</a></li>
+            <li><a href="privacidad.html">Privacidad</a></li>
+          </ul>
+        </nav>
+        <p>© 2026 eRisk. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
