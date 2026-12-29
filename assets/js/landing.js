@@ -7,7 +7,7 @@
    1. Sets the delay of each tagline word so the words slide in one after
       another instead of all at once.
    2. Looks at the visitor's browser language and highlights the matching
-      button (French, English or Spanish). It NEVER redirects: the visitor
+      button (French, English or Spanish). It does not redirect (assets/js/redirect.js does that): the visitor
       always chooses by clicking.
 
    WHAT THIS SCRIPT DOES NOT DO
@@ -46,7 +46,7 @@
      2. SUGGESTED LANGUAGE
      ------------------------------------------------------------------------ */
   var SUPPORTED = ['fr', 'en', 'es'];   // the only languages the site offers
-  var FALLBACK  = 'fr';                 // used when the browser language is anything else
+  var FALLBACK  = 'en';                 // used when the browser language is anything else
 
   // Browsers list the visitor's languages in order of preference,
   // for example ["es-MX", "es", "en-US"]. Older browsers give a single value.

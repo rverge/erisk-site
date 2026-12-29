@@ -8,10 +8,12 @@
   Script: assets/js/landing.js
 
   HOW THIS PAGE WORKS
-  The logo drops in, the firm's description appears in three languages, and
-  three buttons let the visitor choose French, English or Spanish. The button
-  that matches the visitor's browser language is highlighted, but nothing
-  happens until the visitor clicks.
+  A visitor whose browser allows scripts is sent at once to the French, English
+  or Spanish home page, according to the browser's language (assets/js/redirect.js;
+  the country is ignored; any other language leads to English).
+  Anyone else (scripts blocked, search engines that do not run scripts) sees
+  this page: the logo drops in, the firm's description appears in three
+  languages, and three buttons let the visitor choose the language.
 
   HOW TO READ THIS FILE
   - Comments like this one explain what each block does. Browsers ignore them.
@@ -56,6 +58,18 @@
 
   <!-- Color of the browser toolbar on some phones: the brand red. -->
   <meta name="theme-color" content="#7B001C">
+
+  <!-- Search engines: this address is the language-neutral entry point (x-default)
+       and the three language versions are its alternatives. -->
+  <link rel="canonical" href="https://erisk.ca/">
+  <link rel="alternate" hreflang="x-default" href="https://erisk.ca/">
+  <link rel="alternate" hreflang="fr" href="https://erisk.ca/fr/">
+  <link rel="alternate" hreflang="en" href="https://erisk.ca/en/">
+  <link rel="alternate" hreflang="es" href="https://erisk.ca/es/">
+
+  <!-- Language redirect. Deliberately NOT deferred: it runs before the page is
+       drawn, so a visitor who is redirected never sees this page flash. -->
+  <script src="assets/js/redirect.js"></script>
 
   <!-- The look of this page. -->
   <link rel="stylesheet" href="assets/css/landing.css">
