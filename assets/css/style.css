@@ -315,6 +315,16 @@ h3 {
   color: var(--burgundy-900);
 }
 
+/* Two text links one under the other (home page, fractional counsel block). */
+.column__links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.column__links .link + .link {
+  margin-top: 0.5rem;
+}
+
 
 /* ==========================================================================
    6. HEADER (logo, menu, language switcher)
