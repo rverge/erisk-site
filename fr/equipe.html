@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  eRisk — French team page (fr/equipe.html)
+  Style: ../assets/css/style.css (shared by all pages)
+
+  HOW TO READ THIS FILE
+  - Comments like this one explain what each block does. Browsers ignore them.
+  - Text that visitors read is in French. Comments are in English.
+  - No scripts and no outside resources are used: the page is plain HTML and
+    one stylesheet from your own site. The only link to another website is
+    the booking page (opens in a new tab, see the buttons).
+  - The header and the footer are identical on every page of the site.
+  ============================================================================
+-->
+<!-- lang="fr" tells browsers, screen readers and search engines the page language. -->
+<html lang="fr">
+<head>
+  <!-- Character encoding: lets accents (é, è, à, ç) display correctly. -->
+  <meta charset="utf-8">
+
+  <!-- Makes the page scale properly on phones and tablets. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Title shown in the browser tab and in search results. -->
+  <title>Équipe | eRisk</title>
+
+  <!-- Short description shown by search engines under the title. -->
+  <meta name="description" content="René Vergé, fondateur d’eRisk : plus de 30 ans d’expérience en droit des affaires et des technologies de l’information, cybersécurité, vie privée et intelligence artificielle.">
+
+  <!--
+    SECURITY: Content-Security-Policy. It tells the browser exactly what this
+    page may load, and blocks everything else (injected scripts, tracking
+    pixels, hidden frames).
+      default-src 'none'  : block everything by default
+      style-src 'self'    : stylesheets only from this same website
+      img-src 'self' data:: images only from this website (or embedded data)
+      font-src 'self'     : fonts only from this website
+      script-src 'none'   : no JavaScript at all runs on this page
+      base-uri 'self'     : stops attackers from changing how links resolve
+      form-action 'none'  : this page has no forms (pages with forms will
+                            use 'self' so they can submit to this website)
+    Links to other websites (the booking page) are not affected by this policy.
+    Note: the "frame-ancestors" rule (blocks other sites from embedding this
+    page) cannot be set in a meta tag. It will be set at the server level.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; script-src 'none'; base-uri 'self'; form-action 'none'">
+
+  <!-- Privacy: when a visitor clicks a link to another site, only the site
+       name (not the full page address) is shared with it. -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- Color of the browser toolbar on some phones: the brand red. -->
+  <meta name="theme-color" content="#7B001C">
+
+  <!-- The shared stylesheet. The path ../ means "go up one folder". -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+
+  <!-- Search engines: the canonical address of this page and its
+       translations (fr, en, es). x-default is the language-choice landing page. -->
+  <link rel="canonical" href="https://erisk.ca/fr/equipe.html">
+  <link rel="alternate" hreflang="fr" href="https://erisk.ca/fr/equipe.html">
+  <link rel="alternate" hreflang="en" href="https://erisk.ca/en/team.html">
+  <link rel="alternate" hreflang="es" href="https://erisk.ca/es/equipo.html">
+  <link rel="alternate" hreflang="x-default" href="https://erisk.ca/">
+</head>
+<body>
+
+  <!-- Accessibility: keyboard users can jump straight past the menu. -->
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+  <!-- ====================================================================
+       HEADER: logo, main menu and language switcher
+       ==================================================================== -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+
+      <!-- LOGO, linking to the home page. It is text: "eRisk" with the R in
+           red (the span). aria-label gives screen readers a clean name. -->
+      <a class="wordmark" href="index.html" aria-label="eRisk, accueil">e<span class="wordmark__r">R</span>isk</a>
+
+      <!-- PHONE MENU (hidden on wide screens). A <details> element is a
+           built-in browser "Menu" button that opens and closes a panel,
+           with no JavaScript. It opens a full-width panel containing the
+           five pages in large text and the language choice at the bottom. -->
+      <details class="mnav">
+        <summary class="mnav__button">
+          <svg class="mnav__icon mnav__icon--bars" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="mnav__icon mnav__icon--cross" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          <span class="mnav__label mnav__label--bars">Menu</span>
+          <span class="mnav__label mnav__label--cross">Fermer</span>
+        </summary>
+        <div class="mnav__panel">
+          <nav aria-label="Navigation principale">
+            <ul class="mnav__list">
+              <li><a href="droit-des-affaires.html">Droit des affaires</a></li>
+              <li><a href="droit-des-ti.html">Droit des TI</a></li>
+              <li><a href="conseil-temps-partage.html">Service-conseil à temps partagé</a></li>
+              <li><a href="honoraires.html">Honoraires</a></li>
+              <li><a href="equipe.html" aria-current="page">Équipe</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </nav>
+          <div class="mnav__lang">
+            <nav aria-label="Choix de la langue">
+          <ul class="lang">
+            <li><a href="equipe.html" lang="fr" hreflang="fr" aria-current="true" aria-label="Français">FR</a></li>
+            <li><a href="../en/team.html" lang="en" hreflang="en" aria-label="English">EN</a></li>
+            <li><a href="../es/equipo.html" lang="es" hreflang="es" aria-label="Español">ES</a></li>
+          </ul>
+        </nav>
+          </div>
+        </div>
+      </details>
+
+      <div class="site-header__nav">
+
+        <!-- Main menu. aria-current="page" marks the page being viewed:
+             it is underlined in red and announced by screen readers. -->
+        <nav aria-label="Navigation principale">
+          <ul class="menu">
+            <li><a href="droit-des-affaires.html">Droit des affaires</a></li>
+            <li><a href="droit-des-ti.html">Droit des TI</a></li>
+            <li><a href="conseil-temps-partage.html">Service-conseil à temps partagé</a></li>
+            <li><a href="honoraires.html">Honoraires</a></li>
+            <li><a href="equipe.html" aria-current="page">Équipe</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <!-- Language switcher. aria-current marks the language displayed. -->
+        <nav aria-label="Choix de la langue">
+          <ul class="lang">
+            <li><a href="equipe.html" lang="fr" hreflang="fr" aria-current="true" aria-label="Français">FR</a></li>
+            <li><a href="../en/team.html" lang="en" hreflang="en" aria-label="English">EN</a></li>
+            <li><a href="../es/equipo.html" lang="es" hreflang="es" aria-label="Español">ES</a></li>
+          </ul>
+        </nav>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- id="contenu" is the target of the "skip to content" link above. -->
+  <main id="contenu">
+    <!-- ==================================================================
+         TITLE BLOCK: headline only
+         ================================================================== -->
+    <section class="page-hero">
+      <div class="container">
+        <h1 class="page-hero__title">L’équipe eRisk.</h1>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         PROFILE: portrait (black and white, 590 x 587 px) next to the
+         name, title, bar membership and biography.
+         ================================================================== -->
+    <section class="section">
+      <div class="container profile">
+
+        <figure class="profile__figure">
+          <img class="profile__photo" src="../assets/img/rene-verge.jpg" width="590" height="587" alt="Portrait de René Vergé">
+        </figure>
+
+        <div class="profile__text">
+          <h2 class="profile__name">René Vergé</h2>
+          <p class="profile__role">Fondateur et conseiller juridique stratégique</p>
+          <p class="profile__bar">Membre du Barreau du Québec depuis 1993</p>
+          <p>Depuis plus de 30 ans, René accompagne des organisations de toutes tailles dans l’atteinte de leurs objectifs d’affaires et la réduction des risques, en matière de technologies de l’information, de cybersécurité, de protection des renseignements personnels et, plus récemment, d’intelligence artificielle. Il a fondé eRisk en 2007. Il a également dirigé des équipes et géré des projets chez CGI, PwC et Fujitsu, assumé la sécurité de l’information chez Desjardins et Bombardier, et cofondé plusieurs entreprises technologiques.</p>
+          <p>Ses valeurs : le respect, l’intégrité, la transparence ainsi que la responsabilité sociale et environnementale.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         FRACTIONAL COUNSEL: short text and a button to the service page.
+         ================================================================== -->
+    <section class="section section--tint">
+      <div class="container">
+        <div class="profile-service">
+          <h2 class="profile-service__title">Services juridiques à temps partagé</h2>
+          <p>René agit comme conseiller juridique à temps partagé auprès d’entreprises en démarrage, de PME et d’OSBL. Il se joint à votre équipe de direction selon vos besoins, sans les coûts d’un poste à temps plein.</p>
+          <div>
+            <a class="btn btn--primary" href="conseil-temps-partage.html">Découvrir le service-conseil à temps partagé</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         EDUCATION, CERTIFICATIONS, LANGUAGES, and the LinkedIn profile link
+         (opens in a new tab, no information is sent to LinkedIn by this page).
+         ================================================================== -->
+    <section class="section">
+      <div class="container profile-cols">
+
+        <div>
+          <h2>Formation</h2>
+          <ul>
+            <li>LL.B., Université de Montréal</li>
+            <li>École du Barreau</li>
+            <li>Études supérieures en droit des technologies de l’information et en droit international des affaires, Université McGill</li>
+            <li>B.A. en économie, Université Concordia</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2>Certifications</h2>
+          <ul>
+            <li><strong>CIPM</strong> — Certified Information Privacy Manager</li>
+            <li><strong>CIPP</strong> — Certified Information Privacy Professional</li>
+            <li><strong>CISSP</strong> — Certified Information Systems Security Professional</li>
+            <li><strong>CBCP</strong> — Certified Business Continuity Professional</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2>Langues</h2>
+          <p class="profile-cols__list">Français, anglais, espagnol</p>
+          <p class="profile-cols__link"><a href="https://www.linkedin.com/in/reneverge" target="_blank" rel="noopener noreferrer">Voir le profil LinkedIn<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a></p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====================================================================
+       FOOTER: name, tagline, contact e-mail, languages, copyright
+       ==================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__inner">
+
+        <div>
+          <!-- Same logo as the header (text, red R). -->
+          <p class="site-footer__brand">e<span class="wordmark__r">R</span>isk</p>
+          <p class="site-footer__tagline">Droit des affaires et des technologies de l’information</p>
+        </div>
+
+        <!-- mailto: opens the visitor's e-mail program. -->
+        <p><a href="mailto:info@eRisk.ca">info@eRisk.ca</a></p>
+
+        <!-- Same language switcher as the header. -->
+        <nav aria-label="Choix de la langue (pied de page)">
+          <ul class="lang">
+            <li><a href="equipe.html" lang="fr" hreflang="fr" aria-current="true" aria-label="Français">FR</a></li>
+            <li><a href="../en/team.html" lang="en" hreflang="en" aria-label="English">EN</a></li>
+            <li><a href="../es/equipo.html" lang="es" hreflang="es" aria-label="Español">ES</a></li>
+          </ul>
+        </nav>
+
+      </div>
+
+      <!-- Links to the two legal pages, then the copyright line.
+           Update the year by hand each January (the page has no scripts). -->
+      <div class="site-footer__legal">
+        <nav aria-label="Informations légales">
+          <ul class="legal-links">
+            <li><a href="conditions-utilisation.html">Conditions d’utilisation</a></li>
+            <li><a href="confidentialite.html">Confidentialité</a></li>
+          </ul>
+        </nav>
+        <p>© 2026 eRisk. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
