@@ -1,0 +1,6 @@
+# eRisk — rules for search engine robots.
+# Everything on the site may be visited. The map of the pages is listed below.
+User-agent: *
+Allow: /
+
+Sitemap: https://erisk.ca/sitemap.xml
